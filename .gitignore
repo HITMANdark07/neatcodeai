@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Test
+coverage/
+.vitest-cache/
+
+# OS
+.DS_Store
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# neetcode self-host artifacts (regeneratable)
+.neetcode/graph.db
+.neetcode/graph.db-journal
+.neetcode/graph.db-wal
+.neetcode/graph.db-shm
+.neetcode/skills.local.yaml
