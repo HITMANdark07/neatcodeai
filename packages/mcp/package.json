@@ -1,0 +1,23 @@
+{
+  "name": "@neetcode/mcp",
+  "version": "0.0.0",
+  "description": "neetcode MCP server",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "neetcode-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@neetcode/core": "workspace:*",
+    "zod": "^4.4.1"
+  }
+}

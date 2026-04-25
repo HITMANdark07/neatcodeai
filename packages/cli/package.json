@@ -1,0 +1,20 @@
+{
+  "name": "@neetcode/cli",
+  "version": "0.0.0",
+  "description": "neetcode CLI",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "neetcode": "./dist/index.js"
+  },
+  "files": ["dist", "templates"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@neetcode/core": "workspace:*",
+    "commander": "^12.1.0"
+  }
+}
