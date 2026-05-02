@@ -1,0 +1,105 @@
+# CLAUDE.md
+
+Guidance for Claude Code working in this repository.
+
+## Repository Status
+
+Monorepo scaffolded (pnpm workspaces + TypeScript + tsup + Vitest). Three packages under `packages/`:
+
+- `@neetcode/core` — parser, graph, sync, query (consumed by cli + mcp)
+- `@neetcode/cli` — binary `neetcode` (ESM, shebang via tsup banner)
+- `@neetcode/mcp` — MCP stdio server `neetcode-mcp` (4 tools wired)
+
+**Working end-to-end:** `neetcode init` + `neetcode sync` + `neetcode ask` against a TS repo (ts-morph parser → SQLite graph at `.neetcode/graph.db`), with file-hash cache, `.neetcodeignore` honoring, batched transactions, and confidence labels on nodes/edges. MCP server exposes `query_graph`, `find_node`, `add_note`, `get_repo_overview` over stdio. 57 tests passing across 13 files.
+
+The PRD (`repo-brain-prd-v0.2.md`) is the spec; the locked v0.1 design lives in Claude memory (`project_v01_design.md`) and supersedes any conflicting line in this file.
+
+## Build / Test / Run
+
+```bash
+pnpm install              # one-time setup (auto-builds better-sqlite3 native module)
+pnpm build                # build all three packages
+pnpm typecheck            # tsc --noEmit across packages
+pnpm test                 # vitest run (root config)
+pnpm test:watch           # vitest watch
+pnpm clean                # remove dist/ from each package
+
+# Smoke-test the CLI after build
+node packages/cli/dist/index.js --help
+```
+
+`@neetcode/core` re-exports from `./dist/index.js` (ESM, dts emitted). `@neetcode/cli` and `@neetcode/mcp` depend on it via `workspace:*`.
+
+## MCP server: wiring to Claude Code
+
+The repo ships an `.mcp.json` at the root that points Claude Code at the locally-built `neetcode-mcp` binary (absolute path). When you open Claude Code in this repo, it reads `.mcp.json` and starts the server.
+
+To use against another repo, run `neetcode claude install` in that repo (writes/merges `.mcp.json` automatically), then `neetcode init` so `.neetcode/graph.db` exists. Cursor and Codex installers are not yet built.
+
+Server logs go to stderr and to `<repoRoot>/.neetcode/mcp.log`. The DB is opened read-only; a concurrent `neetcode sync` will not block tool calls.
+
+## Monorepo Conventions
+
+- Node 20+, ESM only, TypeScript strict, `verbatimModuleSyntax: true`, `noUncheckedIndexedAccess: true`.
+- Each package extends `tsconfig.base.json`. tsup builds to `dist/`. CLI/MCP entries get a `#!/usr/bin/env node` banner.
+- Native build scripts (`better-sqlite3`, `esbuild`) are explicitly allow-listed via `pnpm.onlyBuiltDependencies`.
+- Reference repos live at `~/Desktop/refs/code-review-graph/` and `~/Desktop/refs/graphify/` (outside this project). Read for inspiration when implementing analogous features (schema, MCP tools, platform installers); do NOT depend on them at runtime or copy code wholesale.
+
+## Product Context (locked v0.1)
+
+**Project:** neetcode — local-first OSS repo intelligence engine for AI coding tools (Claude Code, Cursor, Codex). TypeScript-only via `ts-morph`. NestJS-aware as first class.
+
+**Storage:** SQLite at `.neetcode/graph.db` (gitignored, regeneratable). Polymorphic `nodes` + `edges` tables with `kind` discriminator and `extra` JSON for kind-specific fields. Repo-root-relative `qualified_name` is the FK between tables. Confidence labels on nodes/edges: `EXTRACTED` | `INFERRED` | `AMBIGUOUS` (validation never enforces rules built only on AMBIGUOUS).
+
+**Memory model:** Skills + decisions are unified via prompt-driven capture, not separate features.
+
+- `.neetcode/skills.yaml` (committed, team-shared) and `.neetcode/skills.local.yaml` (gitignored, personal) are the source of truth for active rules.
+- `.neetcode/decisions/` is an append-only timeline (every supersession recorded with `effective_from`).
+- `.neetcode/memory/` is free-form Markdown tribal notes.
+- `.neetcode/REPO_OVERVIEW.md` is auto-generated each sync — the one-page assistant context.
+- `.neetcodeignore` at repo root (gitignore syntax) excludes paths.
+
+**Rule sources** all write into the same skills.yaml:
+
+1. *User-authored via prompts* — MCP intercepts prompts containing rule-language (must / never / always / going forward / no longer / ban / forbid / require), proposes structured rule, user confirms. Local keyword classifier, no LLM in hot path.
+2. *Heuristic* — `neetcode skills derive` mines the graph deterministically (auto-runs on first init).
+3. *Agent-proposed* — `neetcode skills derive --with-agent` (v0.2 only).
+
+No framework rule packs (no Nest pack, no Django pack). Rules emerge per-repo.
+
+**Rule primitives (six):** `decorator-required`, `decorator-forbidden`, `import-forbidden`, `edge-forbidden`, `folder-naming-convention`, `naming-pattern`. Layer constraints expressed via `edge-forbidden`.
+
+**Validation:** Bidirectional. Graph-based trigger (the diff the agent plans), not text matching. When a diff breaks a rule, four-option UX: one-time exception / time-bounded exception / supersede / abort. Default rule scope is `new` (grandfather existing code).
+
+**Interfaces:** CLI commands per PRD §12. MCP tools (post-v0.1, the original 7-lock has expired): `query_graph`, `find_node`, `get_rules`, `validate_diff`, `add_note`, `propose_rule_from_prompt`, `get_repo_overview`, `trace_flow`. Platform installers for v0.1: `neetcode {claude|cursor|codex} install`.
+
+**Tool surface policy:** the v0.1 7-lock prevented scope creep during initial buildout. Post-v0.1 (after the rule-lifecycle tools all shipped), the cap expired. New tools are still gatekept by design justification — each addition needs a use case the existing tools can't serve cleanly. `trace_flow` was the first post-v0.1 addition because flow traversal is conceptually distinct from `query_graph`'s search semantics, and folding it into a mode hurt discoverability.
+
+## Build Priority
+
+1. ✅ AST parser (`@neetcode/core/src/parser/`) — ts-morph adapter, decorator-aware
+2. ✅ Graph schema + migrations (`@neetcode/core/src/schema/`) — SQLite tables per locked design
+3. ✅ `neetcode init` + `sync` (CLI) — parser → schema, file-hash cache, batched inserts
+4. ✅ `neetcode ask` (CLI) — graph traversal, deterministic, no LLM
+5. ⏳ Skill primitives + heuristic derivation — `neetcode skills derive` ships 3 of 6 primitives (decorator-required, naming-pattern suffix, folder-naming-convention); writes `.neetcode/skills.candidates.yaml`. Pending: decorator-forbidden, import-forbidden, edge-forbidden; auto-run on init; layered/sub-folder scoping
+6. ✅ MCP adapter — 4 of 7 tools live (`query_graph`, `find_node`, `add_note`, `get_repo_overview`); `get_rules`, `validate_diff`, `propose_rule_from_prompt` deferred until skills land
+7. Validation engine + four-option UX
+8. Platform installers — ✅ `neetcode claude install` (merges into `.mcp.json`); cursor / codex pending
+9. REPO_OVERVIEW.md generator + token benchmark
+
+Cold-index strategy for v0.1 is single-threaded ts-morph + file-hash cache + batched transactions. Workers deferred until measurements show we need them. Dogfood target: Cal.com `apps/api/v2`.
+
+## Founder's Optimization Target
+
+> Installed in 10 minutes, useful in 1 hour.
+
+Bias toward zero-config defaults and fast first-run feedback over completeness. First-run flow: `init` → detect framework → index → auto-run heuristic derivation → user reviews ~10 candidate rules → REPO_OVERVIEW.md generated → prompt the user to run `neetcode {claude|cursor|codex} install`.
+
+## Hard Rules
+
+- Do not commit `code-review-graph/` or `graphify/` — gitignored on purpose.
+- Do not add framework rule packs (no Nest pack etc.). Rules derive per-repo.
+- Do not bake TS-isms into schema columns. Decorators / generics / JSX live in `extra` JSON.
+- Do not put absolute paths in `qualified_name`. Repo-root-relative only.
+- Do not enforce rules built only on AMBIGUOUS edges.
+- Do not solve general NestJS DI in v0.1 — treat `@Module({ providers, controllers, imports })` arrays as direct edges and stop there.

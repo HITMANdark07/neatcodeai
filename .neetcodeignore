@@ -1,0 +1,13 @@
+# neetcode ignore file (gitignore syntax)
+# Edit freely. Use !pattern to override a built-in default.
+
+# build artefacts
+dist/
+build/
+coverage/
+.next/
+.turbo/
+
+# generated TypeScript
+*.generated.ts
+*.generated.tsx
