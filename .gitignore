@@ -28,3 +28,4 @@ coverage/
 .neetcode/graph.db-wal
 .neetcode/graph.db-shm
 .neetcode/skills.local.yaml
+.neetcode/skills.candidates.yaml
