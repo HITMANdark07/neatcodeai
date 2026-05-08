@@ -1,10 +1,10 @@
 # @neatcodeai/core
 
 [![npm version](https://img.shields.io/npm/v/@neatcodeai/core?color=cb3837&logo=npm)](https://www.npmjs.com/package/@neatcodeai/core)
-[![license](https://img.shields.io/npm/l/@neatcodeai/core?color=green)](https://github.com/HitmanDark07/neatcode/blob/main/LICENSE)
-[![types](https://img.shields.io/badge/types-strict-3178c6?logo=typescript)](https://github.com/HitmanDark07/neatcode#typescript-compatibility)
+[![license](https://img.shields.io/npm/l/@neatcodeai/core?color=green)](https://github.com/HitmanDark07/neatcodeai/blob/main/LICENSE)
+[![types](https://img.shields.io/badge/types-strict-3178c6?logo=typescript)](https://github.com/HitmanDark07/neatcodeai#typescript-compatibility)
 
-The library kernel of the [neatcode](https://github.com/HitmanDark07/neatcode) repo intelligence engine — parser, polymorphic graph, query engine, and skill miner.
+The library kernel of the [neatcode](https://github.com/HitmanDark07/neatcodeai) repo intelligence engine — parser, polymorphic graph, query engine, and skill miner.
 
 > Looking for the CLI? Install **`@neatcodeai/cli`** instead — it pulls this in.
 > This package is for programmatic use: build your own indexer, MCP host, or custom validator on top of the same primitives.
@@ -67,8 +67,8 @@ db.close();
 
 ## Documentation
 
-Architecture, schema reference, miner internals, and design decisions: [github.com/HitmanDark07/neatcode](https://github.com/HitmanDark07/neatcode#readme).
+Architecture, schema reference, miner internals, and design decisions: [github.com/HitmanDark07/neatcodeai](https://github.com/HitmanDark07/neatcodeai#readme).
 
 ## License
 
-[MIT](https://github.com/HitmanDark07/neatcode/blob/main/LICENSE)
+[MIT](https://github.com/HitmanDark07/neatcodeai/blob/main/LICENSE)

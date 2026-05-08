@@ -339,7 +339,7 @@ Node 20+, TypeScript strict + `verbatimModuleSyntax`, ESM only.
 - **v0.3** — Watcher mode (`neatcode dev`), JavaScript / `.js` / `.cjs` indexing, TypeScript LSP integration.
 - **Later** — Python via `tree-sitter`, Go via `go/parser`, multi-language graphs joined by import-edge inference.
 
-Issues, feature requests, and convention horror stories: [github.com/HitmanDark07/neatcode/issues](https://github.com/HitmanDark07/neatcode/issues).
+Issues, feature requests, and convention horror stories: [github.com/HitmanDark07/neatcodeai/issues](https://github.com/HitmanDark07/neatcodeai/issues).
 
 ---
 

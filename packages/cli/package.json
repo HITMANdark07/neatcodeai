@@ -12,11 +12,11 @@
     "code-graph",
     "ai-coding"
   ],
-  "homepage": "https://github.com/HitmanDark07/neatcode#readme",
-  "bugs": "https://github.com/HitmanDark07/neatcode/issues",
+  "homepage": "https://github.com/HitmanDark07/neatcodeai#readme",
+  "bugs": "https://github.com/HitmanDark07/neatcodeai/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HitmanDark07/neatcode.git",
+    "url": "git+https://github.com/HitmanDark07/neatcodeai.git",
     "directory": "packages/cli"
   },
   "publishConfig": {

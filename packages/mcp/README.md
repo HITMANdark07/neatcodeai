@@ -1,9 +1,9 @@
 # @neatcodeai/mcp
 
 [![npm version](https://img.shields.io/npm/v/@neatcodeai/mcp?color=cb3837&logo=npm)](https://www.npmjs.com/package/@neatcodeai/mcp)
-[![license](https://img.shields.io/npm/l/@neatcodeai/mcp?color=green)](https://github.com/HitmanDark07/neatcode/blob/main/LICENSE)
+[![license](https://img.shields.io/npm/l/@neatcodeai/mcp?color=green)](https://github.com/HitmanDark07/neatcodeai/blob/main/LICENSE)
 
-The bare `neatcode-mcp` stdio server for the [neatcode](https://github.com/HitmanDark07/neatcode) repo intelligence engine.
+The bare `neatcode-mcp` stdio server for the [neatcode](https://github.com/HitmanDark07/neatcodeai) repo intelligence engine.
 
 > 99% of users want **`@neatcodeai/cli`** instead — it pulls this in as a dependency and gives you the indexer, miner, validator, and the `neatcode claude install` command that wires this server into Claude Code automatically.
 
@@ -67,7 +67,7 @@ Or use absolute paths:
 
 All deterministic. No LLM call inside the server.
 
-Full schemas, examples, and architecture: [github.com/HitmanDark07/neatcode](https://github.com/HitmanDark07/neatcode#readme).
+Full schemas, examples, and architecture: [github.com/HitmanDark07/neatcodeai](https://github.com/HitmanDark07/neatcodeai#readme).
 
 ## Compatibility
 
@@ -76,4 +76,4 @@ Full schemas, examples, and architecture: [github.com/HitmanDark07/neatcode](htt
 
 ## License
 
-[MIT](https://github.com/HitmanDark07/neatcode/blob/main/LICENSE)
+[MIT](https://github.com/HitmanDark07/neatcodeai/blob/main/LICENSE)

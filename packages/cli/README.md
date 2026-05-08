@@ -1,10 +1,10 @@
 # @neatcodeai/cli
 
 [![npm version](https://img.shields.io/npm/v/@neatcodeai/cli?color=cb3837&logo=npm)](https://www.npmjs.com/package/@neatcodeai/cli)
-[![license](https://img.shields.io/npm/l/@neatcodeai/cli?color=green)](https://github.com/HitmanDark07/neatcode/blob/main/LICENSE)
+[![license](https://img.shields.io/npm/l/@neatcodeai/cli?color=green)](https://github.com/HitmanDark07/neatcodeai/blob/main/LICENSE)
 [![node](https://img.shields.io/node/v/@neatcodeai/cli?color=339933&logo=nodedotjs)](https://nodejs.org)
 
-The `neatcode` CLI — entry point for the [neatcode](https://github.com/HitmanDark07/neatcode) repo intelligence engine.
+The `neatcode` CLI — entry point for the [neatcode](https://github.com/HitmanDark07/neatcodeai) repo intelligence engine.
 
 > Local-first AST graph + heuristic miner + MCP server for AI coding agents (Claude Code, Cursor, Codex). Deterministic, no LLM in the hot path.
 
@@ -46,7 +46,7 @@ neatcode claude install
 | `neatcode claude install` | Merge `.mcp.json`, append MCP guidance to `CLAUDE.md`. |
 | `neatcode claude uninstall` | Reverse the install. |
 
-Run `neatcode --help` for the full surface, or see the [main README](https://github.com/HitmanDark07/neatcode#readme) for the architecture overview, MCP tool reference, and rule-mining design.
+Run `neatcode --help` for the full surface, or see the [main README](https://github.com/HitmanDark07/neatcodeai#readme) for the architecture overview, MCP tool reference, and rule-mining design.
 
 ## What it creates
 
@@ -81,8 +81,8 @@ Add the regeneratable bits to your `.gitignore`:
 
 ## Documentation
 
-Full architecture, MCP tool reference, rule-mining design, and roadmap → [github.com/HitmanDark07/neatcode](https://github.com/HitmanDark07/neatcode#readme)
+Full architecture, MCP tool reference, rule-mining design, and roadmap → [github.com/HitmanDark07/neatcodeai](https://github.com/HitmanDark07/neatcodeai#readme)
 
 ## License
 
-[MIT](https://github.com/HitmanDark07/neatcode/blob/main/LICENSE)
+[MIT](https://github.com/HitmanDark07/neatcodeai/blob/main/LICENSE)
