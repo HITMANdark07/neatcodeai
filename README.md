@@ -1,7 +1,7 @@
 <div align="center">
 
 ```text
-                          _                   _
+                          _                     _
    _ __    ___    __ _   | |_    ___   ___   __| |   ___
   | '_ \  / _ \  / _` |  | __|  / __| / _ \ / _` |  / _ \
   | | | ||  __/ | (_| |  | |_  | (__ | (_) | (_| | |  __/
@@ -29,12 +29,12 @@
 
 ```text
    ┌──────────────────┐        MCP         ┌─────────────────────────────────┐
-   │  💻 your editor  │  ◀────stdio─────▶  │  ⚙️  neatcode-mcp  (11 tools)   │
-   │                  │                    │                                 │
-   │  Claude Code     │                    │  🔍 query_graph     📍 find_node│
-   │  Cursor          │                    │  🛤️  trace_flow      ✅ validate│
-   │  Codex           │                    │  💡 propose_rule    📚 get_rules│
-   └──────────────────┘                    │  📝 add_note    📋 repo_overview│
+   │  💻 your editor  │  ◀────stdio─────▶  │  ⚙️  neatcode-mcp  (11 tools)    │
+   │                  │                    │                                 |
+   │  Claude Code     │                    │  🔍 query_graph     📍 find_node │
+   │  Cursor          │                    │  🛤️  trace_flow      ✅ validate │
+   │  Codex           │                    │  💡 propose_rule    📚 get_rules │
+   └──────────────────┘                    │  📝 add_note    📋 repo_overview │
                                            │  ⮕ accept_proposed_rule         │
                                            │  ⮕ derive_candidates            │
                                            │  ⮕ accept_derived_candidates    │
