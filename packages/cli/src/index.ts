@@ -46,7 +46,7 @@ import {
   // Violation shape (per spec §4) is the job of Tasks 9–10. Until then we
   // keep the old import via the alias so the CLI keeps compiling.
   type EngineViolation as Violation,
-} from '@neatcode/core';
+} from '@neatcodeai/core';
 import {
   installClaude,
   resolveMcpBinaryPath,
@@ -688,7 +688,7 @@ claude
 
     if (!result.mcpBinaryExists) {
       console.log(
-        `⚠ MCP binary not found at ${mcpBinaryPath} — run \`pnpm build\` (or rebuild @neatcode/mcp) before launching Claude Code.`,
+        `⚠ MCP binary not found at ${mcpBinaryPath} — run \`pnpm build\` (or rebuild @neatcodeai/mcp) before launching Claude Code.`,
       );
     }
 

@@ -1,5 +1,5 @@
 {
-  "name": "@neatcode/cli",
+  "name": "@neatcodeai/cli",
   "version": "0.1.0",
   "description": "neatcode CLI",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@neatcode/core": "workspace:*",
+    "@neatcodeai/core": "workspace:*",
     "commander": "^12.1.0"
   }
 }

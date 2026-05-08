@@ -7,7 +7,7 @@ import {
   isDecoratorFactory,
   nodeLanguage,
   readEdgeDecoratorName,
-} from '@neatcode/core';
+} from '@neatcodeai/core';
 
 export interface EffectiveDecorator {
   /** Decorator name, e.g. "UseGuards", "UseInterceptors". */

@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import type { Database } from '@neatcode/core';
+import type { Database } from '@neatcodeai/core';
 import type { Logger } from './log.js';
 import { createLogger } from './log.js';
 import { openReadOnlyDb } from './db.js';

@@ -1,5 +1,5 @@
 {
-  "name": "@neatcode/core",
+  "name": "@neatcodeai/core",
   "version": "0.1.0",
   "description": "Core engine: parser, graph, validation, skills",
   "license": "MIT",

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Database, TypeScriptAdapter, indexRepo } from '@neatcode/core';
+import { Database, TypeScriptAdapter, indexRepo } from '@neatcodeai/core';
 import { handleTraceFlow } from './trace-flow.js';
 import type { ServerContext } from '../context.js';
 

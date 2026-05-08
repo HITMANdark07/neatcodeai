@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Database } from '@neatcode/core';
+import { Database } from '@neatcodeai/core';
 import { handleGetRepoOverview } from './get-repo-overview.js';
 import type { ServerContext } from '../context.js';
 

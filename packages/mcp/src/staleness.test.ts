@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync, utimesSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { Database } from '@neatcode/core';
+import { Database } from '@neatcodeai/core';
 import { computeStaleness } from './staleness.js';
 
 describe('computeStaleness', () => {

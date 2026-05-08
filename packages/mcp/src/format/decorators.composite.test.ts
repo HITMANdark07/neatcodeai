@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Database, TypeScriptAdapter, indexRepo } from '@neatcode/core';
+import { Database, TypeScriptAdapter, indexRepo } from '@neatcodeai/core';
 import { effectiveDecorators } from './decorators.js';
 
 describe('effectiveDecorators (composite unfolding)', () => {

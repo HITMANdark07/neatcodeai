@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { Database } from '@neatcode/core';
+import { Database } from '@neatcodeai/core';
 
 export function openReadOnlyDb(repoRoot: string): Database {
   const dbPath = join(repoRoot, '.neatcode', 'graph.db');

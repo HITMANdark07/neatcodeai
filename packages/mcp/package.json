@@ -1,5 +1,5 @@
 {
-  "name": "@neatcode/mcp",
+  "name": "@neatcodeai/mcp",
   "version": "0.1.0",
   "description": "neatcode MCP server",
   "license": "MIT",
@@ -36,7 +36,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "@neatcode/core": "workspace:*",
+    "@neatcodeai/core": "workspace:*",
     "zod": "^4.4.1"
   }
 }

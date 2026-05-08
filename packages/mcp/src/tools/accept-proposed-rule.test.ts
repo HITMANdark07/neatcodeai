@@ -9,8 +9,8 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import type { Database } from '@neatcode/core';
-import type { SkillCandidate } from '@neatcode/core';
+import type { Database } from '@neatcodeai/core';
+import type { SkillCandidate } from '@neatcodeai/core';
 import { handleAcceptProposedRule } from './accept-proposed-rule.js';
 import type { ServerContext } from '../context.js';
 

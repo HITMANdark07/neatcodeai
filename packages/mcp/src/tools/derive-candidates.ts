@@ -8,7 +8,7 @@ import {
   readRejectedIds,
   skillsPaths,
   type GraphSnapshot,
-} from '@neatcode/core';
+} from '@neatcodeai/core';
 import type { ServerContext } from '../context.js';
 import { errorResult, jsonResult, type ToolDefinition } from './types.js';
 

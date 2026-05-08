@@ -1,10 +1,10 @@
-import type { Database, NodeRow } from '@neatcode/core';
+import type { Database, NodeRow } from '@neatcodeai/core';
 import {
   extractSkillIds,
   readFileOrNull,
   readRejectedEntries,
   skillsPaths,
-} from '@neatcode/core';
+} from '@neatcodeai/core';
 
 const MAX_BYTES = 6144;
 const TRUNCATION_MARKER = '\n_…truncated_';

@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { Database } from '@neatcode/core';
+import { Database } from '@neatcodeai/core';
 
 const SERVER_BIN = join(__dirname, '..', 'dist', 'index.js');
 

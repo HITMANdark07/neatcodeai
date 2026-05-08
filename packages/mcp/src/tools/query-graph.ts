@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ask, type Database, type EdgeRow, type NodeRow } from '@neatcode/core';
+import { ask, type Database, type EdgeRow, type NodeRow } from '@neatcodeai/core';
 import type { ServerContext } from '../context.js';
 import { applyBudget } from '../budget.js';
 import { formatHit, type FormattedHit } from '../format/hit.js';

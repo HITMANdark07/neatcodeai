@@ -16,7 +16,7 @@ import {
   // Violation shape (per spec §4) is the job of Tasks 9–10. Until then we
   // keep the old import via the alias.
   type EngineViolation as Violation,
-} from '@neatcode/core';
+} from '@neatcodeai/core';
 import type { ServerContext } from '../context.js';
 import { errorResult, jsonResult, type ToolDefinition } from './types.js';
 

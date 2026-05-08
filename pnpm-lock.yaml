@@ -23,7 +23,7 @@ importers:
 
   packages/cli:
     dependencies:
-      '@neatcode/core':
+      '@neatcodeai/core':
         specifier: workspace:*
         version: link:../core
       commander:
@@ -60,7 +60,7 @@ importers:
       '@modelcontextprotocol/sdk':
         specifier: ^1.29.0
         version: 1.29.0(zod@4.4.3)
-      '@neatcode/core':
+      '@neatcodeai/core':
         specifier: workspace:*
         version: link:../core
       zod:

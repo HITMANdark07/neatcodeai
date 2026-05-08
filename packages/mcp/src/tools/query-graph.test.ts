@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Database } from '@neatcode/core';
+import { Database } from '@neatcodeai/core';
 import { handleQueryGraph } from './query-graph.js';
 import type { ServerContext } from '../context.js';
 

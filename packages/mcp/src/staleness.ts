@@ -1,6 +1,6 @@
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Database } from '@neatcode/core';
+import type { Database } from '@neatcodeai/core';
 
 export interface Staleness {
   last_sync_at: string | null;

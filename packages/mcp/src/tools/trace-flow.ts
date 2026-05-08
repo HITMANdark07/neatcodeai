@@ -15,7 +15,7 @@
  */
 
 import { z } from 'zod';
-import type { NodeRow } from '@neatcode/core';
+import type { NodeRow } from '@neatcodeai/core';
 import type { ServerContext } from '../context.js';
 import { effectiveDecorators, type EffectiveDecorator } from '../format/decorators.js';
 import { errorResult, jsonResult, type ToolDefinition } from './types.js';

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { Database } from '@neatcode/core';
+import { Database } from '@neatcodeai/core';
 import { handleDeriveCandidates } from './derive-candidates.js';
 import type { ServerContext } from '../context.js';
 

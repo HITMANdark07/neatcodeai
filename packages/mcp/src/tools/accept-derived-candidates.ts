@@ -10,7 +10,7 @@ import {
   SKILL_CANDIDATE_SCHEMA,
   type RuleScope,
   type SkillCandidate,
-} from '@neatcode/core';
+} from '@neatcodeai/core';
 import type { ServerContext } from '../context.js';
 import { errorResult, jsonResult, type ToolDefinition } from './types.js';
 
