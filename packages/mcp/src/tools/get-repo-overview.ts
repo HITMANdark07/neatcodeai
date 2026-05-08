@@ -13,7 +13,7 @@ export async function handleGetRepoOverview(
   ctx: ServerContext,
 ) {
   if (!ctx.repo) {
-    return errorResult(ctx.repoError ?? 'No neetcode repo context.');
+    return errorResult(ctx.repoError ?? 'No neatcode repo context.');
   }
   const markdown = buildOverview(ctx.repo.db, ctx.repo.repoRoot);
   const staleness = computeStaleness(ctx.repo.db, ctx.repo.repoRoot);
@@ -28,13 +28,13 @@ function formatStalenessFooter(s: {
   dirty_file_count: number;
 }): string {
   if (s.last_sync_at === null) {
-    return `---\n_Index empty — run \`neetcode sync\` to populate._`;
+    return `---\n_Index empty — run \`neatcode sync\` to populate._`;
   }
   const ago = humanDuration(s.seconds_since_sync ?? 0);
   const base = `_Last sync: ${s.last_sync_at} (${ago} ago) · ${s.indexed_file_count} files indexed_`;
   if (s.dirty_file_count > 0) {
     const noun = s.dirty_file_count === 1 ? 'file' : 'files';
-    return `---\n${base}\n\n**Notice:** ${s.dirty_file_count} ${noun} changed since last sync — run \`neetcode sync\` for accurate results.`;
+    return `---\n${base}\n\n**Notice:** ${s.dirty_file_count} ${noun} changed since last sync — run \`neatcode sync\` for accurate results.`;
   }
   return `---\n${base}`;
 }

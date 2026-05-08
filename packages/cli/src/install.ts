@@ -30,7 +30,7 @@ export interface SkillsInstallResult {
   dir: string;
   /** Skills copied for the first time. */
   created: string[];
-  /** Skills overwritten because the on-disk version was a prior neetcode template. */
+  /** Skills overwritten because the on-disk version was a prior neatcode template. */
   updated: string[];
   /** Skills present but user-modified — left untouched. */
   preserved: string[];
@@ -69,7 +69,7 @@ export interface UninstallResult {
 }
 
 /**
- * Names of the skills bundled with neetcode. Each must have a directory
+ * Names of the skills bundled with neatcode. Each must have a directory
  * under packages/cli/templates/skills/<name>/SKILL.md.
  */
 export const BUNDLED_SKILLS = [
@@ -87,19 +87,19 @@ export const BUNDLED_SKILLS = [
 
 export type BundledSkill = (typeof BUNDLED_SKILLS)[number];
 
-const BLOCK_START = '<!-- neetcode:start -->';
-const BLOCK_END = '<!-- neetcode:end -->';
+const BLOCK_START = '<!-- neatcode:start -->';
+const BLOCK_END = '<!-- neatcode:end -->';
 
-const INSTRUCTION_BODY = `## neetcode usage (auto-generated)
+const INSTRUCTION_BODY = `## neatcode usage (auto-generated)
 
-This repo uses [neetcode](https://github.com/) for codebase intelligence and convention enforcement. The MCP server is wired in via \`.mcp.json\`. Skills are installed under \`.claude/skills/\`.
+This repo uses [neatcode](https://github.com/) for codebase intelligence and convention enforcement. The MCP server is wired in via \`.mcp.json\`. Skills are installed under \`.claude/skills/\`.
 
 **Operating Procedures** — invoke skills (project-level, in \`.claude/skills/\`) at the right moments:
 
 Before any feature or non-trivial change:
 1. \`brainstorming\` — design first, code second.
 2. \`exploring-codebase\` — find existing patterns via \`query_graph\` instead of grepping.
-3. \`writing-plans\` — save to \`.neetcode/plans/YYYY-MM-DD-<feature>.md\`.
+3. \`writing-plans\` — save to \`.neatcode/plans/YYYY-MM-DD-<feature>.md\`.
 4. \`tdd\` — failing test first.
 
 Before claiming any change is complete:
@@ -108,14 +108,14 @@ Before claiming any change is complete:
 7. \`verifying\` — tests pass AND \`validate_diff\` clean.
 
 When the user expresses a rule (must / never / always / going forward / no longer / forbid / require):
-8. \`capturing-conventions\` triggers automatically. Confirm before writing to \`.neetcode/skills.yaml\`.
+8. \`capturing-conventions\` triggers automatically. Confirm before writing to \`.neatcode/skills.yaml\`.
 
 On a fresh repo (no rules yet) when the user asks orientation questions ("what should I do?", "what conventions exist here?"):
 9. Proactively call \`derive_candidates\` to mine the graph for candidate rules, walk the user through them, then bulk-persist via \`accept_derived_candidates\`. Trigger when \`get_repo_overview\` shows \`active_rules: 0\` AND the user is in an orientation state — NOT mid-feature-work.
 
 When asked a structural question (who calls X, what extends Y, what guards run on Z):
 10. \`exploring-codebase\` — answer from the graph, not file reads.
-11. \`filing-knowledge\` — after non-trivial answers, propose filing to \`.neetcode/memory/\`.
+11. \`filing-knowledge\` — after non-trivial answers, propose filing to \`.neatcode/memory/\`.
 
 **Tool reference:**
 - \`get_repo_overview\` — call once at session start for orientation (file counts, frameworks, layout, active rules).
@@ -130,7 +130,7 @@ When asked a structural question (who calls X, what extends Y, what guards run o
 
 Do NOT invoke the \`update-config\` skill for repo conventions — that's for \`~/.claude/settings.json\` only.
 
-To remove this section + skills: \`neetcode claude uninstall\`.`;
+To remove this section + skills: \`neatcode claude uninstall\`.`;
 
 function instructionBlock(): string {
   return `${BLOCK_START}\n${INSTRUCTION_BODY}\n${BLOCK_END}\n`;
@@ -156,7 +156,7 @@ function readBundledSkill(templatesDir: string, name: BundledSkill): string {
   return readFileSync(path, 'utf8');
 }
 
-/** Build a set of all known SKILL.md contents that neetcode has shipped at any
+/** Build a set of all known SKILL.md contents that neatcode has shipped at any
  *  point. Used by uninstall to detect "we own this file" without keeping an
  *  upgrade catalog. v0.1.1 tracks only the current bundle.  */
 function knownSkillContents(templatesDir: string): Set<string> {
@@ -216,7 +216,7 @@ export function installSkills(
 
 /**
  * Remove bundled skills from <targetDir>/.claude/skills/. Files whose content
- * matches a known neetcode template are removed; user-modified files are
+ * matches a known neatcode template are removed; user-modified files are
  * preserved. Empty skill directories are pruned. The parent .claude/skills/
  * is left in place if any third-party skills remain there.
  */
@@ -311,13 +311,13 @@ export function installClaude(opts: InstallOptions): InstallResult {
     throw new Error('.mcp.json `mcpServers` is not a JSON object');
   }
 
-  const overwritten = Object.prototype.hasOwnProperty.call(servers, 'neetcode');
+  const overwritten = Object.prototype.hasOwnProperty.call(servers, 'neatcode');
 
   const next: Record<string, unknown> = {
     ...existing,
     mcpServers: {
       ...servers,
-      neetcode: {
+      neatcode: {
         command: 'node',
         args: [opts.mcpBinaryPath],
       },
@@ -355,11 +355,11 @@ export function installClaude(opts: InstallOptions): InstallResult {
 }
 
 /**
- * Idempotently merge the neetcode usage block into CLAUDE.md.
+ * Idempotently merge the neatcode usage block into CLAUDE.md.
  *
  *   - File missing → create it with just the delimited block.
- *   - File exists, no neetcode block → append the block (preserves existing content).
- *   - File exists, neetcode block already present → replace just the block.
+ *   - File exists, no neatcode block → append the block (preserves existing content).
+ *   - File exists, neatcode block already present → replace just the block.
  *
  * Content outside the delimiters is never modified.
  */
@@ -395,7 +395,7 @@ export function uninstallClaude(opts: UninstallOptions): UninstallResult {
   const mcpPath = join(opts.targetDir, '.mcp.json');
   const claudeMdPath = join(opts.targetDir, 'CLAUDE.md');
 
-  // Remove the `neetcode` entry from .mcp.json (preserving other servers).
+  // Remove the `neatcode` entry from .mcp.json (preserving other servers).
   let mcp: UninstallResult['mcp'];
   if (!existsSync(mcpPath)) {
     mcp = { path: mcpPath, action: 'no-config' };
@@ -418,10 +418,10 @@ export function uninstallClaude(opts: UninstallOptions): UninstallResult {
       typeof servers === 'object' &&
       servers !== null &&
       !Array.isArray(servers) &&
-      Object.prototype.hasOwnProperty.call(servers, 'neetcode')
+      Object.prototype.hasOwnProperty.call(servers, 'neatcode')
     ) {
       const next = { ...(servers as Record<string, unknown>) };
-      delete next.neetcode;
+      delete next.neatcode;
       const wrote: Record<string, unknown> = { ...cfg, mcpServers: next };
       writeFileSync(mcpPath, JSON.stringify(wrote, null, 2) + '\n');
       mcp = { path: mcpPath, action: 'removed' };

@@ -1,7 +1,7 @@
 /**
  * Local rule-language classifier + best-effort structured extractor.
  *
- * Per PRD §rule-sources, neetcode intercepts user prompts containing
+ * Per PRD §rule-sources, neatcode intercepts user prompts containing
  * rule-language ("must", "never", "always", "from now on", "no longer",
  * "ban", "forbid", "require", "should") and proposes a structured
  * candidate the user confirms. No LLM in the hot path — this is keyword
@@ -71,7 +71,7 @@ export interface ProposeOptions {
  *   1. Run the sync extractor pipeline. If it returns a structured rule,
  *      return it as-is — LLM is never called.
  *   2. Otherwise, if rule-language was detected AND the user opted in
- *      (`opts.allowLlmFallback` or `NEETCODE_LLM_FALLBACK=1`), call the
+ *      (`opts.allowLlmFallback` or `NEATCODE_LLM_FALLBACK=1`), call the
  *      LLM fallback. The LLM output is schema-validated; failures return
  *      `proposed_rule: null` (same as the regex miss).
  *   3. Otherwise, return the sync result unchanged.
@@ -134,7 +134,7 @@ export function proposeRuleFromPrompt(prompt: string): ProposeResult {
       return {
         detected: true,
         proposed_rule: r,
-        message: `Proposed rule: ${r.id}. Confirm with \`neetcode skills accept ${r.id}\`.`,
+        message: `Proposed rule: ${r.id}. Confirm with \`neatcode skills accept ${r.id}\`.`,
       };
     }
   }

@@ -46,7 +46,7 @@ import {
   // Violation shape (per spec §4) is the job of Tasks 9–10. Until then we
   // keep the old import via the alias so the CLI keeps compiling.
   type EngineViolation as Violation,
-} from '@neetcode/core';
+} from '@neatcode/core';
 import {
   installClaude,
   resolveMcpBinaryPath,
@@ -55,14 +55,14 @@ import {
 } from './install.js';
 
 const READMES: Record<string, string> = {
-  plans: `# .neetcode/plans/
+  plans: `# .neatcode/plans/
 
 Implementation plans authored by the \`writing-plans\` skill. Committed.
 
 Convention: \`YYYY-MM-DD-<feature-name>.md\`. Each plan should include an
 "Affected Symbols" section with qualified names from \`find_node\`.
 `,
-  specs: `# .neetcode/specs/
+  specs: `# .neatcode/specs/
 
 Locked specs authored by the \`brainstorming\` skill. Committed.
 
@@ -71,7 +71,7 @@ per feature. Specs are the agreed design before code is written.
 `,
 };
 
-const DEFAULT_NEETCODEIGNORE = `# neetcode ignore file (gitignore syntax)
+const DEFAULT_NEATCODEIGNORE = `# neatcode ignore file (gitignore syntax)
 # Edit freely. Use !pattern to override a built-in default.
 
 # build artefacts
@@ -89,17 +89,17 @@ coverage/
 const program = new Command();
 
 program
-  .name('neetcode')
+  .name('neatcode')
   .description('OSS repo intelligence engine for AI coding tools')
   .version(VERSION);
 
 program
   .command('init')
-  .description('Initialize neetcode in the current repo')
+  .description('Initialize neatcode in the current repo')
   .action(async () => {
     const repoRoot = resolve(process.cwd());
-    const dotDir = join(repoRoot, '.neetcode');
-    const ignoreFile = join(repoRoot, '.neetcodeignore');
+    const dotDir = join(repoRoot, '.neatcode');
+    const ignoreFile = join(repoRoot, '.neatcodeignore');
 
     if (!existsSync(dotDir)) {
       mkdirSync(dotDir, { recursive: true });
@@ -122,8 +122,8 @@ program
     }
 
     if (!existsSync(ignoreFile)) {
-      writeFileSync(ignoreFile, DEFAULT_NEETCODEIGNORE);
-      console.log(`✓ Created .neetcodeignore`);
+      writeFileSync(ignoreFile, DEFAULT_NEATCODEIGNORE);
+      console.log(`✓ Created .neatcodeignore`);
     }
 
     const dbPath = join(dotDir, 'graph.db');
@@ -156,7 +156,7 @@ program
       );
     } else {
       console.log(
-        `• No convention candidates met the default threshold; tweak with \`neetcode skills derive --threshold 0.85\` if curious.`,
+        `• No convention candidates met the default threshold; tweak with \`neatcode skills derive --threshold 0.85\` if curious.`,
       );
     }
   });
@@ -167,9 +167,9 @@ program
   .option('--force', 'Re-parse every file even if unchanged')
   .action(async (opts: { force?: boolean }) => {
     const repoRoot = resolve(process.cwd());
-    const dotDir = join(repoRoot, '.neetcode');
+    const dotDir = join(repoRoot, '.neatcode');
     if (!existsSync(dotDir)) {
-      console.error('No .neetcode/ directory found. Run `neetcode init` first.');
+      console.error('No .neatcode/ directory found. Run `neatcode init` first.');
       process.exit(1);
     }
 
@@ -201,9 +201,9 @@ program
   .action(
     (query: string, opts: { limit: string; expand: boolean; json?: boolean }) => {
       const repoRoot = resolve(process.cwd());
-      const dotDir = join(repoRoot, '.neetcode');
+      const dotDir = join(repoRoot, '.neatcode');
       if (!existsSync(dotDir)) {
-        console.error('No .neetcode/ directory found. Run `neetcode init` first.');
+        console.error('No .neatcode/ directory found. Run `neatcode init` first.');
         process.exit(1);
       }
       const dbPath = join(dotDir, 'graph.db');
@@ -247,15 +247,15 @@ program
   .option('--json', 'Print structured JSON instead of formatted text')
   .action((files: string[], opts: { json?: boolean }) => {
     const repoRoot = resolve(process.cwd());
-    requireNeetcodeDir(repoRoot);
+    requireNeatcodeDir(repoRoot);
 
     const rules = loadActiveRules(repoRoot);
     if (rules.length === 0) {
-      console.log('• No active rules in skills.yaml or skills.local.yaml. Run `neetcode skills accept --all` first.');
+      console.log('• No active rules in skills.yaml or skills.local.yaml. Run `neatcode skills accept --all` first.');
       return;
     }
 
-    const dbPath = join(repoRoot, '.neetcode', 'graph.db');
+    const dbPath = join(repoRoot, '.neatcode', 'graph.db');
     const db = new Database(dbPath, { readonly: true });
 
     const silenced = activeExceptionKeys(readDecisions(decisionsPath(repoRoot)));
@@ -311,7 +311,7 @@ exception
   .option('--reason <text>', 'Optional one-line reason')
   .action((rule_id: string, location: string, opts: { days?: string; reason?: string }) => {
     const repoRoot = resolve(process.cwd());
-    requireNeetcodeDir(repoRoot);
+    requireNeatcodeDir(repoRoot);
     const path = decisionsPath(repoRoot);
     const decisions = readDecisions(path);
     const loc: DecisionLocation = parseLocationArg(location);
@@ -340,7 +340,7 @@ exception
   .description('List currently-active exceptions (unexpired and not revoked)')
   .action(() => {
     const repoRoot = resolve(process.cwd());
-    requireNeetcodeDir(repoRoot);
+    requireNeatcodeDir(repoRoot);
     const decisions = readDecisions(decisionsPath(repoRoot));
     const active = activeExceptions(decisions);
     if (active.length === 0) {
@@ -363,7 +363,7 @@ exception
   .option('--reason <text>', 'Optional reason for revocation')
   .action((rule_id: string, location: string, opts: { reason?: string }) => {
     const repoRoot = resolve(process.cwd());
-    requireNeetcodeDir(repoRoot);
+    requireNeatcodeDir(repoRoot);
     const path = decisionsPath(repoRoot);
     const decisions = readDecisions(path);
     const loc: DecisionLocation = parseLocationArg(location);
@@ -386,7 +386,7 @@ const skills = program
 skills
   .command('derive')
   .description(
-    'Mine the graph for high-coverage patterns; write candidates to .neetcode/skills.candidates.yaml',
+    'Mine the graph for high-coverage patterns; write candidates to .neatcode/skills.candidates.yaml',
   )
   .option('--threshold <n>', 'Coverage threshold in [0,1] (default 0.95)', '0.95')
   .option('--min-population <n>', 'Min nodes per group (default 5)', '5')
@@ -407,9 +407,9 @@ skills
       withAgent?: boolean;
     }) => {
       const repoRoot = resolve(process.cwd());
-      const dotDir = join(repoRoot, '.neetcode');
+      const dotDir = join(repoRoot, '.neatcode');
       if (!existsSync(dotDir)) {
-        console.error('No .neetcode/ directory found. Run `neetcode init` first.');
+        console.error('No .neatcode/ directory found. Run `neatcode init` first.');
         process.exit(1);
       }
       const dbPath = join(dotDir, 'graph.db');
@@ -475,7 +475,7 @@ skills
         );
       } else {
         console.log(
-          '  Review the file and copy keepers into .neetcode/skills.yaml.',
+          '  Review the file and copy keepers into .neatcode/skills.yaml.',
         );
       }
     },
@@ -495,7 +495,7 @@ skills
   .option('--scope <scope>', 'Rule scope: new (grandfather existing) or all', 'new')
   .action((id: string | undefined, opts: AcceptOptions) => {
     const repoRoot = resolve(process.cwd());
-    requireNeetcodeDir(repoRoot);
+    requireNeatcodeDir(repoRoot);
     const paths = skillsPaths(repoRoot);
 
     const scope = parseScope(opts.scope);
@@ -520,12 +520,12 @@ skills
       }
     } else {
       if (!id) {
-        console.error('Provide an <id>, or pass --all. Run `neetcode skills derive` first to see ids.');
+        console.error('Provide an <id>, or pass --all. Run `neatcode skills derive` first to see ids.');
         process.exit(1);
       }
       const match = allCandidates.find((c) => c.id === id);
       if (!match) {
-        console.error(`No candidate with id ${JSON.stringify(id)}. Run \`neetcode skills derive\` to refresh.`);
+        console.error(`No candidate with id ${JSON.stringify(id)}. Run \`neatcode skills derive\` to refresh.`);
         process.exit(1);
       }
       toPromote = [match];
@@ -560,8 +560,8 @@ skills
     }
 
     const targetLabel = opts.local
-      ? '.neetcode/skills.local.yaml'
-      : '.neetcode/skills.yaml';
+      ? '.neatcode/skills.local.yaml'
+      : '.neatcode/skills.yaml';
     if (promoted === 0 && alreadyPresent > 0) {
       console.log(`• All ${alreadyPresent} candidate${alreadyPresent === 1 ? ' was' : 's were'} already in ${targetLabel} — no changes.`);
       return;
@@ -577,7 +577,7 @@ skills
     // mining backing. Runs validateRepo against just the new rules so the
     // user sees latent impact before merging.
     if (zeroEvidenceRules.length > 0) {
-      const dbPath = join(repoRoot, '.neetcode', 'graph.db');
+      const dbPath = join(repoRoot, '.neatcode', 'graph.db');
       const checkDb = new Database(dbPath, { readonly: true });
       try {
         const baseline = validateRepo(checkDb, zeroEvidenceRules);
@@ -593,7 +593,7 @@ skills
             `⚠  ${rule.id} would flag ${count} existing ${noun}. ` +
               (rule.scope === 'new'
                 ? `Currently scope:"new" — existing offenders are grandfathered. Set scope:"all" in skills.yaml to enforce immediately.`
-                : `scope:"all" — these will fire on the next \`neetcode validate\` run.`),
+                : `scope:"all" — these will fire on the next \`neatcode validate\` run.`),
           );
         }
       } finally {
@@ -610,7 +610,7 @@ skills
   .option('--reason <text>', 'Optional one-line reason recorded for future-you')
   .action((id: string, opts: { reason?: string }) => {
     const repoRoot = resolve(process.cwd());
-    requireNeetcodeDir(repoRoot);
+    requireNeatcodeDir(repoRoot);
     const paths = skillsPaths(repoRoot);
 
     const existing = readRejectedEntries(paths.rejected);
@@ -628,7 +628,7 @@ skills
     } else {
       console.log(`✓ Rejected ${JSON.stringify(id)} (${next.length} total rejected).`);
     }
-    console.log(`  Re-run \`neetcode skills derive\` to regenerate candidates without it.`);
+    console.log(`  Re-run \`neatcode skills derive\` to regenerate candidates without it.`);
   });
 
 const claude = program
@@ -637,7 +637,7 @@ const claude = program
 
 claude
   .command('install')
-  .description('Write/merge .mcp.json + CLAUDE.md so Claude Code prefers neetcode for codebase rules')
+  .description('Write/merge .mcp.json + CLAUDE.md so Claude Code prefers neatcode for codebase rules')
   .option(
     '--no-instructions',
     'Skip the CLAUDE.md merge — only write .mcp.json',
@@ -656,20 +656,20 @@ claude
     if (result.created) {
       console.log(`✓ Created ${result.configPath}`);
     } else if (result.overwritten) {
-      console.log(`✓ Updated neetcode entry in ${result.configPath}`);
+      console.log(`✓ Updated neatcode entry in ${result.configPath}`);
     } else {
-      console.log(`✓ Added neetcode entry to ${result.configPath}`);
+      console.log(`✓ Added neatcode entry to ${result.configPath}`);
     }
 
     switch (result.claudeMd.action) {
       case 'created':
-        console.log(`✓ Created ${result.claudeMd.path} with neetcode usage block`);
+        console.log(`✓ Created ${result.claudeMd.path} with neatcode usage block`);
         break;
       case 'appended':
-        console.log(`✓ Added neetcode usage block to ${result.claudeMd.path}`);
+        console.log(`✓ Added neatcode usage block to ${result.claudeMd.path}`);
         break;
       case 'updated':
-        console.log(`✓ Refreshed neetcode usage block in ${result.claudeMd.path}`);
+        console.log(`✓ Refreshed neatcode usage block in ${result.claudeMd.path}`);
         break;
       case 'skipped':
         // --no-instructions
@@ -688,25 +688,25 @@ claude
 
     if (!result.mcpBinaryExists) {
       console.log(
-        `⚠ MCP binary not found at ${mcpBinaryPath} — run \`pnpm build\` (or rebuild @neetcode/mcp) before launching Claude Code.`,
+        `⚠ MCP binary not found at ${mcpBinaryPath} — run \`pnpm build\` (or rebuild @neatcode/mcp) before launching Claude Code.`,
       );
     }
 
-    if (!existsSync(join(targetDir, '.neetcode'))) {
+    if (!existsSync(join(targetDir, '.neatcode'))) {
       console.log(
-        `Next: run \`neetcode init\` to index this repo, then restart Claude Code.`,
+        `Next: run \`neatcode init\` to index this repo, then restart Claude Code.`,
       );
     } else {
       console.log(`Next: restart Claude Code (or reload the window).`);
     }
     if (result.claudeMd.action !== 'skipped') {
-      console.log(`To remove later: \`neetcode claude uninstall\``);
+      console.log(`To remove later: \`neatcode claude uninstall\``);
     }
   });
 
 claude
   .command('uninstall')
-  .description('Remove neetcode from .mcp.json and the delimited block from CLAUDE.md')
+  .description('Remove neatcode from .mcp.json and the delimited block from CLAUDE.md')
   .action(() => {
     const targetDir = resolve(process.cwd());
     const skillsTemplateDir = resolveSkillsTemplateDir(import.meta.url);
@@ -714,10 +714,10 @@ claude
 
     switch (result.mcp.action) {
       case 'removed':
-        console.log(`✓ Removed neetcode entry from ${result.mcp.path}`);
+        console.log(`✓ Removed neatcode entry from ${result.mcp.path}`);
         break;
       case 'not-present':
-        console.log(`• No neetcode entry in ${result.mcp.path} — nothing to remove`);
+        console.log(`• No neatcode entry in ${result.mcp.path} — nothing to remove`);
         break;
       case 'no-config':
         console.log(`• No .mcp.json found — nothing to remove`);
@@ -725,10 +725,10 @@ claude
     }
     switch (result.claudeMd.action) {
       case 'removed':
-        console.log(`✓ Removed neetcode block from ${result.claudeMd.path}`);
+        console.log(`✓ Removed neatcode block from ${result.claudeMd.path}`);
         break;
       case 'not-present':
-        console.log(`• No neetcode block in ${result.claudeMd.path} — nothing to remove`);
+        console.log(`• No neatcode block in ${result.claudeMd.path} — nothing to remove`);
         break;
       case 'no-file':
         console.log(`• No CLAUDE.md found — nothing to remove`);
@@ -824,10 +824,10 @@ interface AcceptOptions {
 
 type ConfidenceFilter = 'all' | 'high' | 'medium' | 'invalid';
 
-function requireNeetcodeDir(repoRoot: string): void {
-  const dotDir = join(repoRoot, '.neetcode');
+function requireNeatcodeDir(repoRoot: string): void {
+  const dotDir = join(repoRoot, '.neatcode');
   if (!existsSync(dotDir)) {
-    console.error('No .neetcode/ directory found. Run `neetcode init` first.');
+    console.error('No .neatcode/ directory found. Run `neatcode init` first.');
     process.exit(1);
   }
 }
@@ -944,7 +944,7 @@ function printValidationResult(
 
 /**
  * Re-run the miner at derive()'s default thresholds so candidates here
- * match what's in `.neetcode/skills.candidates.yaml`. If the user ran
+ * match what's in `.neatcode/skills.candidates.yaml`. If the user ran
  * `derive --threshold 0.85` to surface medium-confidence candidates,
  * re-run that derive before `accept` to keep the file in sync.
  */
@@ -952,7 +952,7 @@ function mineAllCandidates(
   repoRoot: string,
   rejectedPath: string,
 ): SkillCandidate[] {
-  const dbPath = join(repoRoot, '.neetcode', 'graph.db');
+  const dbPath = join(repoRoot, '.neatcode', 'graph.db');
   const db = new Database(dbPath, { readonly: true });
   try {
     const result = derive(db, {

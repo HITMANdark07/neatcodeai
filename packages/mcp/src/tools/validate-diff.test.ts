@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Database } from '@neetcode/core';
+import { Database } from '@neatcode/core';
 import { handleValidateDiff } from './validate-diff.js';
 import type { ServerContext } from '../context.js';
 
@@ -16,14 +16,14 @@ function buildCtx(db: Database, repoRoot: string): ServerContext {
 }
 
 function makeRepoDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'neetcode-validate-'));
-  mkdirSync(join(dir, '.neetcode'), { recursive: true });
+  const dir = mkdtempSync(join(tmpdir(), 'neatcode-validate-'));
+  mkdirSync(join(dir, '.neatcode'), { recursive: true });
   return dir;
 }
 
 function writeRules(repoRoot: string): void {
   writeFileSync(
-    join(repoRoot, '.neetcode', 'skills.yaml'),
+    join(repoRoot, '.neatcode', 'skills.yaml'),
     `rules:
   - id: "naming-pattern:Controller->suffix:Controller"
     primitive: "naming-pattern"

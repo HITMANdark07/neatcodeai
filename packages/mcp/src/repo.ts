@@ -4,7 +4,7 @@ import { dirname, resolve } from 'node:path';
 export function findRepoRoot(cwd: string): string | null {
   let dir = resolve(cwd);
   while (true) {
-    const candidate = `${dir}/.neetcode`;
+    const candidate = `${dir}/.neatcode`;
     if (existsSync(candidate) && statSync(candidate).isDirectory()) {
       return dir;
     }

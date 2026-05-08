@@ -2,7 +2,7 @@
  * Tests for the v0.1.1 cross-language Rule schema (annotation-required,
  * naming-pattern, folder-naming-convention, etc.).
  *
- * These types are committed to user repos via `.neetcode/skills.yaml`,
+ * These types are committed to user repos via `.neatcode/skills.yaml`,
  * so the field names must be cross-language (annotation, not decorator).
  * Renaming after release breaks schemas in the wild.
  */

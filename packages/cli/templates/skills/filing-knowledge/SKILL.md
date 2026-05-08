@@ -7,9 +7,9 @@ description: "Use after answering a non-trivial structural question, after shipp
 
 ## Overview
 
-Every session that derives a non-trivial structural answer should leave behind a note. The next session — yours, a teammate's, a fresh agent in two months — should look up the answer in `.neetcode/memory/` instead of re-running the same five graph queries.
+Every session that derives a non-trivial structural answer should leave behind a note. The next session — yours, a teammate's, a fresh agent in two months — should look up the answer in `.neatcode/memory/` instead of re-running the same five graph queries.
 
-This skill writes Markdown files to `.neetcode/memory/<slug>.md`. It does not call any neetcode MCP tool — it consumes the result of prior tool calls (typically from `exploring-codebase`) and persists it.
+This skill writes Markdown files to `.neatcode/memory/<slug>.md`. It does not call any neatcode MCP tool — it consumes the result of prior tool calls (typically from `exploring-codebase`) and persists it.
 
 ## Trigger
 
@@ -23,7 +23,7 @@ Activate when, in the current turn, ANY of the following is true:
 
 If none of these apply, skip. Trivial one-shot answers don't need notes.
 
-The first three triggers cover *answering a question*. The last two cover *autonomous work* — file under the same skill since the destination (`.neetcode/memory/`) is the same. The agent doesn't need permission from the user to surface a filing proposal in autonomous flows; just propose, then continue.
+The first three triggers cover *answering a question*. The last two cover *autonomous work* — file under the same skill since the destination (`.neatcode/memory/`) is the same. The agent doesn't need permission from the user to surface a filing proposal in autonomous flows; just propose, then continue.
 
 ## Procedure
 
@@ -55,13 +55,13 @@ Build a default body by condensing the answer you just gave. The body should be 
 >   <condensed answer here>
 >   ```
 >
-> Save to `.neetcode/memory/auth-flow.md`?
+> Save to `.neatcode/memory/auth-flow.md`?
 
 Wait for the user's response.
 
 ### Step 3: Handle the response
 
-**Confirm:** Write the body to `.neetcode/memory/<slug>.md`. If a file with that slug already exists, ask whether to append, replace, or pick a new slug. Do not silently overwrite. Acknowledge in one line: "Filed to `.neetcode/memory/<slug>.md`."
+**Confirm:** Write the body to `.neatcode/memory/<slug>.md`. If a file with that slug already exists, ask whether to append, replace, or pick a new slug. Do not silently overwrite. Acknowledge in one line: "Filed to `.neatcode/memory/<slug>.md`."
 
 **Edit:** Walk the user through the change (slug rename, body trim, additional details). After each edit, re-present and re-ask.
 
@@ -84,14 +84,14 @@ Avoid:
 
 ## Why this matters
 
-Memory notes compound. Every non-trivial structural question that ends in a filing makes the next non-trivial question cheaper. Within a few months of dogfooding, `.neetcode/memory/` becomes a directory the agent reads first when starting work on an unfamiliar area — the team's accumulated wiki, written by the agent in the language the agent will read it in.
+Memory notes compound. Every non-trivial structural question that ends in a filing makes the next non-trivial question cheaper. Within a few months of dogfooding, `.neatcode/memory/` becomes a directory the agent reads first when starting work on an unfamiliar area — the team's accumulated wiki, written by the agent in the language the agent will read it in.
 
 This is the "compounding knowledge" pattern that wikis enable for human teams: each interaction adds to the persistent record, instead of being lost when the session ends. The agent doesn't have a memory of last week's conversation, but it can have a memory file on disk that it reads at the start of this week's conversation.
 
 ## What this skill does NOT do
 
-- Does not write to `.neetcode/skills.yaml`. Rules are captured by `capturing-conventions`. Memory notes are free-form context, not enforceable rules.
-- Does not write to `.neetcode/decisions/`. Decisions are append-only records of rule supersession, written by `validating-diff` on supersede.
+- Does not write to `.neatcode/skills.yaml`. Rules are captured by `capturing-conventions`. Memory notes are free-form context, not enforceable rules.
+- Does not write to `.neatcode/decisions/`. Decisions are append-only records of rule supersession, written by `validating-diff` on supersede.
 - Does not commit the file. The user commits when they're ready (or the file lives in their working tree until they discard it).
 - Does not auto-trigger after every answer. The trigger thresholds above are deliberate — over-filing creates noise.
 - Does not call any MCP tool. Pure file write.

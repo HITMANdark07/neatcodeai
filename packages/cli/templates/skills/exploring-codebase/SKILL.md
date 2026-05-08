@@ -92,4 +92,4 @@ For these, the graph still helps you locate the relevant code, but you'll need t
 
 ## Pairing with `filing-knowledge`
 
-After you answer a non-trivial structural question — one that took multiple graph queries, or revealed a pattern the user didn't know about — consider proposing it to the `filing-knowledge` skill. The next session shouldn't have to re-derive the answer; it should look it up in `.neetcode/memory/`.
+After you answer a non-trivial structural question — one that took multiple graph queries, or revealed a pattern the user didn't know about — consider proposing it to the `filing-knowledge` skill. The next session shouldn't have to re-derive the answer; it should look it up in `.neatcode/memory/`.

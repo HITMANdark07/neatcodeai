@@ -22,10 +22,10 @@ coverage/
 .env.local
 .env.*.local
 
-# neetcode self-host artifacts (regeneratable)
-.neetcode/graph.db
-.neetcode/graph.db-journal
-.neetcode/graph.db-wal
-.neetcode/graph.db-shm
-.neetcode/skills.local.yaml
-.neetcode/skills.candidates.yaml
+# neatcode self-host artifacts (regeneratable)
+.neatcode/graph.db
+.neatcode/graph.db-journal
+.neatcode/graph.db-wal
+.neatcode/graph.db-shm
+.neatcode/skills.local.yaml
+.neatcode/skills.candidates.yaml

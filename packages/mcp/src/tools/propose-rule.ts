@@ -7,7 +7,7 @@ import {
   extractSkillIds,
   readRejectedIds,
   type SkillCandidate,
-} from '@neetcode/core';
+} from '@neatcode/core';
 import type { ServerContext } from '../context.js';
 import { errorResult, jsonResult, type ToolDefinition } from './types.js';
 
@@ -23,7 +23,7 @@ const inputSchema = {
 const argsSchema = z.object(inputSchema);
 
 const DESCRIPTION =
-  "Call this FIRST whenever the user expresses a CODEBASE convention or rule using natural language — phrases like 'all <X> must <Y>', 'never <Z>', 'always <W>', 'from now on', 'no longer', 'forbid', 'require'. Concrete examples: 'all classes with @Controller must have @UseGuards', 'files in dto/ should end with .dto.ts', 'never import from packages/internal', '@Module classes should end with Module', 'controllers must not call repositories'. Do NOT route these to update-config — that skill is for ~/.claude/settings.json (hooks, permissions, env vars), NOT codebase conventions. Returns { detected, proposed_rule | null, already_active, previously_rejected, message }. After the user confirms, call `accept_proposed_rule` with the same `proposed_rule` to persist it into .neetcode/skills.yaml. Classifier is regex-based for speed; an opt-in LLM fallback (NEETCODE_LLM_FALLBACK=1) handles uncommon phrasings the regex misses.";
+  "Call this FIRST whenever the user expresses a CODEBASE convention or rule using natural language — phrases like 'all <X> must <Y>', 'never <Z>', 'always <W>', 'from now on', 'no longer', 'forbid', 'require'. Concrete examples: 'all classes with @Controller must have @UseGuards', 'files in dto/ should end with .dto.ts', 'never import from packages/internal', '@Module classes should end with Module', 'controllers must not call repositories'. Do NOT route these to update-config — that skill is for ~/.claude/settings.json (hooks, permissions, env vars), NOT codebase conventions. Returns { detected, proposed_rule | null, already_active, previously_rejected, message }. After the user confirms, call `accept_proposed_rule` with the same `proposed_rule` to persist it into .neatcode/skills.yaml. Classifier is regex-based for speed; an opt-in LLM fallback (NEATCODE_LLM_FALLBACK=1) handles uncommon phrasings the regex misses.";
 
 interface ProposeResponse {
   detected: boolean;
@@ -38,7 +38,7 @@ export async function handleProposeRule(
   ctx: ServerContext,
 ) {
   if (!ctx.repo) {
-    return errorResult(ctx.repoError ?? 'No neetcode repo context.');
+    return errorResult(ctx.repoError ?? 'No neatcode repo context.');
   }
   const args = argsSchema.parse(raw);
   const result = await proposeRuleFromPromptAsync(args.prompt, {

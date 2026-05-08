@@ -8,7 +8,7 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import type { Database } from '@neetcode/core';
+import type { Database } from '@neatcode/core';
 import { handleAddNote } from './add-note.js';
 import type { ServerContext } from '../context.js';
 
@@ -29,15 +29,15 @@ describe('add_note handler', () => {
   let tmp: string;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), 'neetcode-mcp-'));
-    mkdirSync(join(tmp, '.neetcode'));
+    tmp = mkdtempSync(join(tmpdir(), 'neatcode-mcp-'));
+    mkdirSync(join(tmp, '.neatcode'));
   });
 
   afterEach(() => {
     rmSync(tmp, { recursive: true, force: true });
   });
 
-  it('writes to .neetcode/memory/notes-YYYY-MM-DD.md', async () => {
+  it('writes to .neatcode/memory/notes-YYYY-MM-DD.md', async () => {
     const ctx = buildCtx(tmp);
     const result = await handleAddNote({ content: 'first thing' }, ctx);
 
@@ -46,9 +46,9 @@ describe('add_note handler', () => {
 
     expect(payload.ok).toBe(true);
     const utcDate = new Date().toISOString().slice(0, 10);
-    expect(payload.path).toBe(`.neetcode/memory/notes-${utcDate}.md`);
+    expect(payload.path).toBe(`.neatcode/memory/notes-${utcDate}.md`);
 
-    const filePath = join(tmp, '.neetcode', 'memory', `notes-${utcDate}.md`);
+    const filePath = join(tmp, '.neatcode', 'memory', `notes-${utcDate}.md`);
     expect(existsSync(filePath)).toBe(true);
 
     const fileContent = readFileSync(filePath, 'utf8');
@@ -56,8 +56,8 @@ describe('add_note handler', () => {
     expect(fileContent).toContain('## ');
   });
 
-  it('creates .neetcode/memory/ if missing', async () => {
-    const memoryDir = join(tmp, '.neetcode', 'memory');
+  it('creates .neatcode/memory/ if missing', async () => {
+    const memoryDir = join(tmp, '.neatcode', 'memory');
     expect(existsSync(memoryDir)).toBe(false);
 
     const ctx = buildCtx(tmp);
@@ -72,7 +72,7 @@ describe('add_note handler', () => {
     await handleAddNote({ content: 'second note here' }, ctx);
 
     const utcDate = new Date().toISOString().slice(0, 10);
-    const filePath = join(tmp, '.neetcode', 'memory', `notes-${utcDate}.md`);
+    const filePath = join(tmp, '.neatcode', 'memory', `notes-${utcDate}.md`);
     const fileContent = readFileSync(filePath, 'utf8');
 
     expect(fileContent).toContain('first note here');

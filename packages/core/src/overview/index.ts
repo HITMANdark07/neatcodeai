@@ -2,8 +2,8 @@
  * REPO_OVERVIEW.md generation entry point.
  *
  * `writeRepoOverview(db, repoRoot)` collects the data and atomically
- * writes `.neetcode/REPO_OVERVIEW.md`. Called from `neetcode init` and
- * `neetcode sync` after indexing completes.
+ * writes `.neatcode/REPO_OVERVIEW.md`. Called from `neatcode init` and
+ * `neatcode sync` after indexing completes.
  */
 
 import { join } from 'node:path';
@@ -19,7 +19,7 @@ export type { OverviewData } from './render.js';
 export const REPO_OVERVIEW_FILENAME = 'REPO_OVERVIEW.md';
 
 export function repoOverviewPath(repoRoot: string): string {
-  return join(repoRoot, '.neetcode', REPO_OVERVIEW_FILENAME);
+  return join(repoRoot, '.neatcode', REPO_OVERVIEW_FILENAME);
 }
 
 export function writeRepoOverview(db: Database, repoRoot: string): string {

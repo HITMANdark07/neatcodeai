@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "neetcode": {
+    "neatcode": {
       "command": "node",
-      "args": ["/Users/shekhar/Desktop/neetcode/packages/mcp/dist/index.js"]
+      "args": ["/Users/shekhar/Desktop/neatcode/packages/mcp/dist/index.js"]
     }
   }
 }

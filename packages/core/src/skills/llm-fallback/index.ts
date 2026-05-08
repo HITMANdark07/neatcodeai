@@ -1,10 +1,10 @@
 /**
  * LLM-backed fallback for `propose_rule_from_prompt`.
  *
- * Per v0.1.3 spec (`/.neetcode/specs/v0.1.3.md`), this module is invoked
+ * Per v0.1.3 spec (`/.neatcode/specs/v0.1.3.md`), this module is invoked
  * ONLY when:
  *   1. All regex extractors in `propose.ts` returned null, AND
- *   2. The user has opted in (`NEETCODE_LLM_FALLBACK=1` or
+ *   2. The user has opted in (`NEATCODE_LLM_FALLBACK=1` or
  *      `opts.allowLlmFallback === true`).
  *
  * Output is schema-bound: the LLM must produce JSON conforming to the
@@ -230,7 +230,7 @@ interface CacheEntry {
 }
 
 function cacheDir(repoRoot: string): string {
-  return join(repoRoot, '.neetcode', '.llm-cache');
+  return join(repoRoot, '.neatcode', '.llm-cache');
 }
 
 function cachePath(repoRoot: string, hash: string): string {
@@ -270,7 +270,7 @@ interface TelemetryRow {
 }
 
 function writeTelemetry(repoRoot: string, row: TelemetryRow): void {
-  const p = join(repoRoot, '.neetcode', 'llm-fallback.log');
+  const p = join(repoRoot, '.neatcode', 'llm-fallback.log');
   try {
     mkdirSync(dirname(p), { recursive: true });
     appendFileSync(p, JSON.stringify(row) + '\n');
@@ -287,7 +287,7 @@ function sha256(s: string): string {
 
 /** Read the opt-in env flag. The MCP wrapper checks this; exposed for tests. */
 export function isOptedIn(env: NodeJS.ProcessEnv = process.env): boolean {
-  const v = env['NEETCODE_LLM_FALLBACK'];
+  const v = env['NEATCODE_LLM_FALLBACK'];
   return v === '1' || v === 'true';
 }
 

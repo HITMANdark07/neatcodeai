@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import type { Database, SkillCandidate } from '@neetcode/core';
+import type { Database, SkillCandidate } from '@neatcode/core';
 import { handleAcceptDerivedCandidates } from './accept-derived-candidates.js';
 import type { ServerContext } from '../context.js';
 
@@ -48,7 +48,7 @@ describe('accept_derived_candidates handler', () => {
   let tmp: string;
   beforeEach(() => {
     tmp = mkdtempSync(join(tmpdir(), 'ntc-accept-bulk-'));
-    mkdirSync(join(tmp, '.neetcode'));
+    mkdirSync(join(tmp, '.neatcode'));
   });
   afterEach(() => {
     rmSync(tmp, { recursive: true, force: true });
@@ -74,15 +74,15 @@ describe('accept_derived_candidates handler', () => {
     ]);
     expect(p.already_active).toEqual([]);
     expect(p.previously_rejected).toEqual([]);
-    expect(p.path).toBe('.neetcode/skills.yaml');
-    const file = readFileSync(join(tmp, '.neetcode', 'skills.yaml'), 'utf8');
+    expect(p.path).toBe('.neatcode/skills.yaml');
+    const file = readFileSync(join(tmp, '.neatcode', 'skills.yaml'), 'utf8');
     expect(file).toContain('decorator-required:Controller->UseGuards');
     expect(file).toContain('naming-pattern:Module->suffix:Module');
   });
 
   it('skips already-active ids, reports them in already_active', async () => {
     writeFileSync(
-      join(tmp, '.neetcode', 'skills.yaml'),
+      join(tmp, '.neatcode', 'skills.yaml'),
       'rules:\n  - id: "decorator-required:Controller->UseGuards"\n    primitive: "decorator-required"\n    description: "preset"\n    when:\n      kind: "class"\n      decorators_include: ["Controller"]\n    must:\n      decorator: "UseGuards"\n    scope: "new"\n',
     );
     const r = await handleAcceptDerivedCandidates(
@@ -102,7 +102,7 @@ describe('accept_derived_candidates handler', () => {
 
   it('skips previously-rejected ids', async () => {
     writeFileSync(
-      join(tmp, '.neetcode', 'skills.rejected.yaml'),
+      join(tmp, '.neatcode', 'skills.rejected.yaml'),
       'rejected:\n  - id: "decorator-required:Controller->UseGuards"\n    rejected_at: "2026-01-01T00:00:00Z"\n',
     );
     const r = await handleAcceptDerivedCandidates(
@@ -130,7 +130,7 @@ describe('accept_derived_candidates handler', () => {
       'decorator-required:Controller->UseGuards',
       'decorator-required:Controller->UseGuards',
     ]);
-    const file = readFileSync(join(tmp, '.neetcode', 'skills.yaml'), 'utf8');
+    const file = readFileSync(join(tmp, '.neatcode', 'skills.yaml'), 'utf8');
     const matches = file.match(/decorator-required:Controller->UseGuards/g) ?? [];
     expect(matches.length).toBe(1);
   });
@@ -144,9 +144,9 @@ describe('accept_derived_candidates handler', () => {
       buildCtx(tmp),
     );
     const p = payload(r);
-    expect(p.path).toBe('.neetcode/skills.local.yaml');
-    expect(existsSync(join(tmp, '.neetcode', 'skills.local.yaml'))).toBe(true);
-    expect(existsSync(join(tmp, '.neetcode', 'skills.yaml'))).toBe(false);
+    expect(p.path).toBe('.neatcode/skills.local.yaml');
+    expect(existsSync(join(tmp, '.neatcode', 'skills.local.yaml'))).toBe(true);
+    expect(existsSync(join(tmp, '.neatcode', 'skills.yaml'))).toBe(false);
   });
 
   it('honors scope=all on the persisted rules', async () => {
@@ -158,7 +158,7 @@ describe('accept_derived_candidates handler', () => {
       buildCtx(tmp),
     );
     expect(payload(r).scope).toBe('all');
-    const file = readFileSync(join(tmp, '.neetcode', 'skills.yaml'), 'utf8');
+    const file = readFileSync(join(tmp, '.neatcode', 'skills.yaml'), 'utf8');
     expect(file).toContain('scope: "all"');
   });
 

@@ -8,7 +8,7 @@ import {
   readRejectedIds,
   skillsPaths,
   type GraphSnapshot,
-} from '@neetcode/core';
+} from '@neatcode/core';
 import type { ServerContext } from '../context.js';
 import { errorResult, jsonResult, type ToolDefinition } from './types.js';
 
@@ -30,7 +30,7 @@ const inputSchema = {
 const argsSchema = z.object(inputSchema);
 
 const DESCRIPTION =
-  "Mine the indexed graph for candidate convention rules. Returns a compact graph snapshot (decorator histograms, co-occurrence pairs, folder layout, name suffixes) plus a system prompt enumerating the six rule primitives. The CALLING AGENT (you) reads the snapshot, reasons through it, and produces a JSON array of SkillCandidate objects in your response. This tool does NOT call an LLM itself — you are the LLM. After the user confirms which candidates to accept, call `accept_proposed_rule` per item OR `accept_derived_candidates` for bulk persist. Use this when the user asks 'what conventions exist here?', after a fresh `neetcode init` with no rules captured yet, or whenever the rule set looks empty/stale and you want to surface what the codebase suggests.";
+  "Mine the indexed graph for candidate convention rules. Returns a compact graph snapshot (decorator histograms, co-occurrence pairs, folder layout, name suffixes) plus a system prompt enumerating the six rule primitives. The CALLING AGENT (you) reads the snapshot, reasons through it, and produces a JSON array of SkillCandidate objects in your response. This tool does NOT call an LLM itself — you are the LLM. After the user confirms which candidates to accept, call `accept_proposed_rule` per item OR `accept_derived_candidates` for bulk persist. Use this when the user asks 'what conventions exist here?', after a fresh `neatcode init` with no rules captured yet, or whenever the rule set looks empty/stale and you want to surface what the codebase suggests.";
 
 interface DeriveCandidatesResponse {
   /** Compact graph stats — top decorators, co-occurrence pairs, folder layout, name suffixes. */
@@ -38,7 +38,7 @@ interface DeriveCandidatesResponse {
   /** System prompt that names the six primitives + their JSON shapes. The agent
    *  uses this as the contract for its output. */
   system_prompt: string;
-  /** Rule ids already present in `.neetcode/skills.yaml` + `skills.local.yaml`.
+  /** Rule ids already present in `.neatcode/skills.yaml` + `skills.local.yaml`.
    *  The agent should not re-propose these. */
   active_rule_ids: string[];
   /** Rule ids the user has previously rejected. The agent should not re-propose
@@ -56,7 +56,7 @@ export async function handleDeriveCandidates(
   ctx: ServerContext,
 ) {
   if (!ctx.repo) {
-    return errorResult(ctx.repoError ?? 'No neetcode repo context.');
+    return errorResult(ctx.repoError ?? 'No neatcode repo context.');
   }
   const args = argsSchema.parse(raw);
   const maxCandidates = args.max_candidates ?? DEFAULT_MAX;

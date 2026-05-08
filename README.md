@@ -1,8 +1,8 @@
-# neetcode
+# neatcode
 
 A local-first repo intelligence engine for AI coding tools (Claude Code, Cursor, Codex). It indexes your TypeScript repo into a graph, derives the conventions your codebase already follows, and validates planned changes against them — all deterministic, no LLM in the hot path.
 
-The agent in your IDE talks to neetcode over MCP. neetcode answers structural questions ("what controllers exist?", "what does this service depend on?"), surfaces your project's conventions ("@Controller classes end in `Controller`"), and flags violations before bad code lands.
+The agent in your IDE talks to neatcode over MCP. neatcode answers structural questions ("what controllers exist?", "what does this service depend on?"), surfaces your project's conventions ("@Controller classes end in `Controller`"), and flags violations before bad code lands.
 
 > **Status: v0.1.** TypeScript-only via [ts-morph](https://github.com/dsherret/ts-morph). NestJS-aware as a first-class citizen. The 7 MCP tools, validation engine with four-option exception UX, and heuristic skills miner are all live. Cursor and Codex installers are pending.
 
@@ -12,9 +12,9 @@ The agent in your IDE talks to neetcode over MCP. neetcode answers structural qu
 
 - **Agents stop guessing.** Instead of grepping the repo, the agent calls structured tools (`query_graph`, `find_node`, `get_repo_overview`) backed by a real AST graph.
 - **Conventions emerge per-repo.** No framework rule packs. The miner derives "your @Module classes end in `Module`" from the existing code; you accept the keepers.
-- **Validation runs on the planned diff.** Before the agent writes a controller called `BookingHandler`, neetcode flags it against your `naming-pattern:Controller→Controller` rule.
-- **Deterministic.** No LLM call in the server. The agent is the brain; neetcode is the body.
-- **Local-first.** Everything lives in `.neetcode/` next to the repo. SQLite graph (gitignored), YAML rules (committed), append-only decision log.
+- **Validation runs on the planned diff.** Before the agent writes a controller called `BookingHandler`, neatcode flags it against your `naming-pattern:Controller→Controller` rule.
+- **Deterministic.** No LLM call in the server. The agent is the brain; neatcode is the body.
+- **Local-first.** Everything lives in `.neatcode/` next to the repo. SQLite graph (gitignored), YAML rules (committed), append-only decision log.
 
 ---
 
@@ -27,10 +27,10 @@ pnpm build
 
 # 2. Index a repo
 cd ~/your/repo
-node /path/to/neetcode/packages/cli/dist/index.js init
+node /path/to/neatcode/packages/cli/dist/index.js init
 
 # 3. Wire it into Claude Code (writes/merges .mcp.json)
-node /path/to/neetcode/packages/cli/dist/index.js claude install
+node /path/to/neatcode/packages/cli/dist/index.js claude install
 
 # 4. Restart Claude Code. The agent now has the 7 MCP tools.
 ```
@@ -38,8 +38,8 @@ node /path/to/neetcode/packages/cli/dist/index.js claude install
 That's the founder target: **installed in 10 minutes, useful in 1 hour.**
 
 After `init`, the agent immediately sees:
-- `.neetcode/REPO_OVERVIEW.md` — file/node counts, frameworks, top symbols, layout, active rules
-- `.neetcode/skills.candidates.yaml` — proposed conventions the miner found
+- `.neatcode/REPO_OVERVIEW.md` — file/node counts, frameworks, top symbols, layout, active rules
+- `.neatcode/skills.candidates.yaml` — proposed conventions the miner found
 
 ---
 
@@ -52,36 +52,36 @@ init ──► sync ──► derive ──► accept ──► validate ──�
             re-run sync after edits
 ```
 
-### `neetcode init`
-First-time setup. Creates `.neetcode/`, indexes every TypeScript file with ts-morph, writes the SQLite graph, runs the heuristic miner, drops `REPO_OVERVIEW.md`. Cold init on cal.com (~5,000 files) takes ~5 seconds.
+### `neatcode init`
+First-time setup. Creates `.neatcode/`, indexes every TypeScript file with ts-morph, writes the SQLite graph, runs the heuristic miner, drops `REPO_OVERVIEW.md`. Cold init on cal.com (~5,000 files) takes ~5 seconds.
 
-### `neetcode sync` `[--force]`
+### `neatcode sync` `[--force]`
 Re-index changed files. Uses content-hash caching, so editing 3 files re-parses only those 3. Run it after a commit or branch switch. Regenerates `REPO_OVERVIEW.md`.
 
-### `neetcode skills derive` `[--threshold 0.85] [--min-population 3]`
-Mine the graph for high-coverage patterns. Writes `.neetcode/skills.candidates.yaml`. Rules emerge per-repo across three primitives:
+### `neatcode skills derive` `[--threshold 0.85] [--min-population 3]`
+Mine the graph for high-coverage patterns. Writes `.neatcode/skills.candidates.yaml`. Rules emerge per-repo across three primitives:
 - **`decorator-required`** — *"classes with @ApiTags also have @Controller (8/8)"*
 - **`naming-pattern`** — *"classes with @Module end in `Module` (45/45)"*
 - **`folder-naming-convention`** — *"files in `apps/api/services/` end with `.service.ts`"*
 
 Strips trailing version tags (`_2024_08_13`), respects natural-boundary suffixes (no `rvice.ts` fragments), supports multi-suffix rules (`[.test.ts, .test.tsx]`), and path-scopes folders when bare-folder coverage is poor.
 
-### `neetcode skills accept <id>` `[--all] [--confidence high|medium] [--local]`
-Promote candidates into `.neetcode/skills.yaml` (committed) or `.neetcode/skills.local.yaml` (gitignored). Idempotent. `--all --confidence high` is the typical first move.
+### `neatcode skills accept <id>` `[--all] [--confidence high|medium] [--local]`
+Promote candidates into `.neatcode/skills.yaml` (committed) or `.neatcode/skills.local.yaml` (gitignored). Idempotent. `--all --confidence high` is the typical first move.
 
-### `neetcode skills reject <id>` `[--reason "..."]`
+### `neatcode skills reject <id>` `[--reason "..."]`
 Mark a candidate as rejected so the next `derive` skips it.
 
-### `neetcode validate` `[<files...>] [--json]`
+### `neatcode validate` `[<files...>] [--json]`
 - **No args:** check the whole graph against active rules. Exit 0 if clean.
 - **With files:** treat them as a planned diff. Pre-existing offenders are *grandfathered* under `scope: "new"` rules; only new violations fire.
 
 When a violation surfaces, four options are offered: **record exception**, **time-bounded exception**, **supersede the rule**, or **abort the change**.
 
-### `neetcode exception add <rule_id> <location>` `[--days N] [--reason "..."]`
+### `neatcode exception add <rule_id> <location>` `[--days N] [--reason "..."]`
 Silence a specific violation. `<location>` is either a `qualified_name` (e.g. `src/foo.ts::OldHandler`) or a file path. With `--days N`, the exception auto-expires.
 
-### `neetcode exception list` / `neetcode exception revoke <rule_id> <location>`
+### `neatcode exception list` / `neatcode exception revoke <rule_id> <location>`
 Inspect and revoke exceptions. Revokes are append-only — they don't delete the original entry.
 
 ---
@@ -90,9 +90,9 @@ Inspect and revoke exceptions. Revokes are append-only — they don't delete the
 
 Three sources, all writing to the same `skills.yaml` lifecycle:
 
-1. **Heuristic mining** — `neetcode skills derive` scans the graph and proposes candidates above the coverage threshold. Three primitives covered.
-2. **User prompts** — when the user says *"all classes with @Controller must use @UseGuards"* in the agent, the agent calls `propose_rule_from_prompt` (a local keyword classifier — no LLM in the loop) which extracts a structured candidate. The user confirms; the agent runs `neetcode skills accept`.
-3. **Manual** — hand-edit `.neetcode/skills.yaml`. The format is documented and stable.
+1. **Heuristic mining** — `neatcode skills derive` scans the graph and proposes candidates above the coverage threshold. Three primitives covered.
+2. **User prompts** — when the user says *"all classes with @Controller must use @UseGuards"* in the agent, the agent calls `propose_rule_from_prompt` (a local keyword classifier — no LLM in the loop) which extracts a structured candidate. The user confirms; the agent runs `neatcode skills accept`.
+3. **Manual** — hand-edit `.neatcode/skills.yaml`. The format is documented and stable.
 
 Rules are validated bidirectionally: **a diff that violates a rule** triggers the four-option UX; **a rule that no longer matches the codebase** can be superseded with a logged decision.
 
@@ -100,24 +100,24 @@ Rules are validated bidirectionally: **a diff that violates a rule** triggers th
 
 ## The 7 MCP tools
 
-The locked v0.1 surface. The agent calls these; neetcode answers deterministically.
+The locked v0.1 surface. The agent calls these; neatcode answers deterministically.
 
 | Tool | When to call |
 |---|---|
 | `get_repo_overview` | Once at session start. Returns file/node counts, frameworks detected, top-level layout, top-referenced symbols, active rules summary, dirty-file notice. |
 | `query_graph` | "What handles X?", "what calls Y?", "what depends on Z?" — keyword-scored search over the graph with optional 1-hop expansion and `effective_decorators` for NestJS guards/interceptors. |
 | `find_node` | Exact lookup by name or qualified name. Returns the node with its merged class+method decorators. |
-| `add_note` | Persist a fact the user just shared. Appends to `.neetcode/memory/notes-YYYY-MM-DD.md`. |
+| `add_note` | Persist a fact the user just shared. Appends to `.neatcode/memory/notes-YYYY-MM-DD.md`. |
 | `get_rules` | Curation tool. Returns active rules + candidates (with `already_active` / `previously_rejected` flags + `sample_matches`) + rejected list + repo context (frameworks, package layout, file counts). |
 | `validate_diff` | Pre-flight check on a planned change. Pass `{ changes: [{ path, content }] }` or no args for whole-repo. Returns violations + the four-option `suggestions` block. |
 | `propose_rule_from_prompt` | Inspect a user utterance for rule-language. Returns `{ detected, proposed_rule, already_active, previously_rejected, message }`. |
 
 ---
 
-## What's in `.neetcode/`
+## What's in `.neatcode/`
 
 ```
-.neetcode/
+.neatcode/
 ├── graph.db                      ← SQLite, gitignored, regeneratable
 ├── skills.yaml                   ← active rules, committed
 ├── skills.local.yaml             ← personal rules, gitignored
@@ -173,9 +173,9 @@ node packages/cli/dist/index.js --help
 ```
 
 The monorepo has three packages under `packages/`:
-- `@neetcode/core` — parser (ts-morph), graph (SQLite), miner, validator. Pure ESM, no Node-only assumptions in the engine.
-- `@neetcode/cli` — `neetcode` binary. Commander-based.
-- `@neetcode/mcp` — `neetcode-mcp` stdio server. Spawned by Claude Code via `.mcp.json`.
+- `@neatcode/core` — parser (ts-morph), graph (SQLite), miner, validator. Pure ESM, no Node-only assumptions in the engine.
+- `@neatcode/cli` — `neatcode` binary. Commander-based.
+- `@neatcode/mcp` — `neatcode-mcp` stdio server. Spawned by Claude Code via `.mcp.json`.
 
 Node 20+, TypeScript strict + `verbatimModuleSyntax`. ESM only.
 
@@ -183,7 +183,7 @@ Node 20+, TypeScript strict + `verbatimModuleSyntax`. ESM only.
 
 ## Architecture in one paragraph
 
-Files are parsed by ts-morph into a polymorphic `nodes` + `edges` graph stored in SQLite at `.neetcode/graph.db`. Every relationship gets a confidence label (`EXTRACTED` | `INFERRED` | `AMBIGUOUS`); the validator never fires on rules built solely from `AMBIGUOUS` edges. The graph drives both the agent's structural queries (`query_graph`, `find_node`) and the rule miner (`derive`). Active rules live in `skills.yaml`; the validator filters violations against active exceptions in `decisions.yaml` before reporting. Repo-root-relative `qualified_name` is the FK that ties everything together. There's no LLM in the hot path of any tool — the LLM lives in the agent harness (Claude Code, Cursor, Codex), and neetcode is the spine that connects the agent to the graph.
+Files are parsed by ts-morph into a polymorphic `nodes` + `edges` graph stored in SQLite at `.neatcode/graph.db`. Every relationship gets a confidence label (`EXTRACTED` | `INFERRED` | `AMBIGUOUS`); the validator never fires on rules built solely from `AMBIGUOUS` edges. The graph drives both the agent's structural queries (`query_graph`, `find_node`) and the rule miner (`derive`). Active rules live in `skills.yaml`; the validator filters violations against active exceptions in `decisions.yaml` before reporting. Repo-root-relative `qualified_name` is the FK that ties everything together. There's no LLM in the hot path of any tool — the LLM lives in the agent harness (Claude Code, Cursor, Codex), and neatcode is the spine that connects the agent to the graph.
 
 ---
 

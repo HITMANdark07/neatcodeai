@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { Database } from '@neetcode/core';
+import { Database } from '@neatcode/core';
 
 const SERVER_BIN = join(__dirname, '..', 'dist', 'index.js');
 
@@ -77,10 +77,10 @@ describe('mcp server integration', () => {
   let client: McpClient;
 
   beforeAll(async () => {
-    tmp = mkdtempSync(join(tmpdir(), 'neetcode-mcp-int-'));
-    mkdirSync(join(tmp, '.neetcode'), { recursive: true });
+    tmp = mkdtempSync(join(tmpdir(), 'neatcode-mcp-int-'));
+    mkdirSync(join(tmp, '.neatcode'), { recursive: true });
 
-    const db = new Database(join(tmp, '.neetcode', 'graph.db'));
+    const db = new Database(join(tmp, '.neatcode', 'graph.db'));
     db.syncFile(
       'src/billing.ts',
       [
@@ -176,7 +176,7 @@ describe('mcp server integration', () => {
     expect(text).toContain('Last sync:');
   });
 
-  it('add_note appends to .neetcode/memory/', async () => {
+  it('add_note appends to .neatcode/memory/', async () => {
     const res = await client.send('tools/call', {
       name: 'add_note',
       arguments: { content: 'integration-test note' },
@@ -184,7 +184,7 @@ describe('mcp server integration', () => {
     const content = (res.result as { content: { type: string; text: string }[] }).content;
     const payload = JSON.parse(content[0]!.text);
     expect(payload.ok).toBe(true);
-    expect(payload.path).toMatch(/^\.neetcode\/memory\/notes-\d{4}-\d{2}-\d{2}\.md$/);
+    expect(payload.path).toMatch(/^\.neatcode\/memory\/notes-\d{4}-\d{2}-\d{2}\.md$/);
     expect(payload.bytes_written).toBeGreaterThan(0);
   });
 });

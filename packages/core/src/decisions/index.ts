@@ -22,7 +22,7 @@ export { exceptionKey, locationKey } from './types.js';
 export const DECISIONS_FILENAME = 'decisions.yaml';
 
 export function decisionsPath(repoRoot: string): string {
-  return join(repoRoot, '.neetcode', DECISIONS_FILENAME);
+  return join(repoRoot, '.neatcode', DECISIONS_FILENAME);
 }
 
 export function readDecisions(path: string): Decision[] {

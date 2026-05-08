@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Use after completing a task or before merging — runs a structured review pass against captured rules, planned changes, and recent commits. Output is categorized (Critical / Important / Minor / Strengths) and ALWAYS persisted to .neetcode/reviews/<date>-<slug>.md so the report survives the session."
+description: "Use after completing a task or before merging — runs a structured review pass against captured rules, planned changes, and recent commits. Output is categorized (Critical / Important / Minor / Strengths) and ALWAYS persisted to .neatcode/reviews/<date>-<slug>.md so the report survives the session."
 ---
 
 # Code Review
@@ -146,7 +146,7 @@ If a section is empty, omit it. Don't pad with hedging language.
 **This is non-negotiable.** A code review that lives only in the chat transcript is worth a fraction of one that lives in the repo. Every review must be saved to:
 
 ```
-.neetcode/reviews/<YYYY-MM-DD>-<short-slug>.md
+.neatcode/reviews/<YYYY-MM-DD>-<short-slug>.md
 ```
 
 Where:
@@ -155,13 +155,13 @@ Where:
 
 The file body is the full report — Strengths, Critical, Important, Minor, Assessment — exactly as it appears in the chat. Add a one-line `**Reviewer:** <agent name or "claude-code-session">` and a `**Date:** <iso-date>` header at the top so future readers know provenance.
 
-If `.neetcode/reviews/` doesn't exist, create it (it's tracked alongside `plans/` and `specs/`).
+If `.neatcode/reviews/` doesn't exist, create it (it's tracked alongside `plans/` and `specs/`).
 
 If a file with the same slug already exists for today, append a `## Re-review (HH:MM UTC)` section rather than overwriting — multiple reviews of the same scope on the same day is a real signal worth preserving.
 
 After the file is written, output a single line in the chat:
 
-> Review saved to `.neetcode/reviews/2026-05-07-phase-3-usage-tracking.md`.
+> Review saved to `.neatcode/reviews/2026-05-07-phase-3-usage-tracking.md`.
 
 That's it. The full report does not need to be re-pasted in the chat after the file is written; the path alone is fine.
 
@@ -171,4 +171,4 @@ That's it. The full report does not need to be re-pasted in the chat after the f
 - **Reviewing your own thought process instead of the diff.** The reviewer evaluates the *output*, not how it was reached.
 - **Treating Minor as decorative.** Minor issues are real — track them, don't skip them — they just don't block.
 - **Ignoring `validate_diff` output.** A rule violation IS a real issue. If the rule is wrong, propose a `supersede` (one of the four options the validator surfaces). Don't quietly bypass.
-- **Reporting only in chat.** A review that isn't saved to `.neetcode/reviews/` is a review that didn't happen. The persistence step is the deliverable, not the chat output.
+- **Reporting only in chat.** A review that isn't saved to `.neatcode/reviews/` is a review that didn't happen. The persistence step is the deliverable, not the chat output.

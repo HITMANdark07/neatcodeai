@@ -1,10 +1,10 @@
-import type { Database, NodeRow } from '@neetcode/core';
+import type { Database, NodeRow } from '@neatcode/core';
 import {
   extractSkillIds,
   readFileOrNull,
   readRejectedEntries,
   skillsPaths,
-} from '@neetcode/core';
+} from '@neatcode/core';
 
 const MAX_BYTES = 6144;
 const TRUNCATION_MARKER = '\n_…truncated_';
@@ -62,7 +62,7 @@ function formatSkillsSection(counts: SkillsCounts): string {
   if (counts.unreviewed > 0) {
     lines.push('');
     lines.push(
-      `_There are ${counts.unreviewed} unreviewed candidate${counts.unreviewed === 1 ? '' : 's'} in \`.neetcode/skills.candidates.yaml\`. Promote with \`neetcode skills accept <id>\` or use the \`get_rules\` tool to inspect them._`,
+      `_There are ${counts.unreviewed} unreviewed candidate${counts.unreviewed === 1 ? '' : 's'} in \`.neatcode/skills.candidates.yaml\`. Promote with \`neatcode skills accept <id>\` or use the \`get_rules\` tool to inspect them._`,
     );
   }
   return lines.join('\n');

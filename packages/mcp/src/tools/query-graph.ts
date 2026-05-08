@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ask, type Database, type EdgeRow, type NodeRow } from '@neetcode/core';
+import { ask, type Database, type EdgeRow, type NodeRow } from '@neatcode/core';
 import type { ServerContext } from '../context.js';
 import { applyBudget } from '../budget.js';
 import { formatHit, type FormattedHit } from '../format/hit.js';
@@ -98,7 +98,7 @@ export async function handleQueryGraph(
   ctx: ServerContext,
 ) {
   if (!ctx.repo) {
-    return errorResult(ctx.repoError ?? 'No neetcode repo context.');
+    return errorResult(ctx.repoError ?? 'No neatcode repo context.');
   }
   const args = argsSchema.parse(raw);
   const limit = args.limit ?? 20;
@@ -112,7 +112,7 @@ export async function handleQueryGraph(
   const db = ctx.repo.db;
   const noticeText =
     staleness.dirty_file_count > 0
-      ? `${staleness.dirty_file_count} ${staleness.dirty_file_count === 1 ? 'file has' : 'files have'} changed since last sync — run \`neetcode sync\` for accurate results.`
+      ? `${staleness.dirty_file_count} ${staleness.dirty_file_count === 1 ? 'file has' : 'files have'} changed since last sync — run \`neatcode sync\` for accurate results.`
       : undefined;
 
   if (depth === 1) {

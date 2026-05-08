@@ -29,9 +29,9 @@ export interface SkillsPaths {
   rejected: string;
 }
 
-/** Resolve the standard skills file paths under `<repoRoot>/.neetcode/`. */
+/** Resolve the standard skills file paths under `<repoRoot>/.neatcode/`. */
 export function skillsPaths(repoRoot: string): SkillsPaths {
-  const dot = join(repoRoot, '.neetcode');
+  const dot = join(repoRoot, '.neatcode');
   return {
     activeTeam: join(dot, ACTIVE_RULES_FILENAME),
     activeLocal: join(dot, ACTIVE_RULES_LOCAL_FILENAME),

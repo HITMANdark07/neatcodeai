@@ -2,7 +2,7 @@
  * Type contract for heuristic-derived rule candidates.
  *
  * Mining the graph for high-coverage co-occurrences produces SkillCandidate[];
- * the user reviews them and accepts the keepers into `.neetcode/skills.yaml`.
+ * the user reviews them and accepts the keepers into `.neatcode/skills.yaml`.
  *
  * Each candidate is a discriminated union on `primitive` so the `must` shape
  * is type-safe per primitive.
@@ -220,7 +220,7 @@ export type ActiveRule =
   | NamingPatternRule
   | FolderNamingConventionRule;
 
-/** A row in `.neetcode/skills.rejected.yaml`. */
+/** A row in `.neatcode/skills.rejected.yaml`. */
 export interface RejectedEntry {
   id: string;
   /** ISO 8601 UTC timestamp. */

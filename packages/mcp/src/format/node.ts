@@ -5,7 +5,7 @@ import {
   type Confidence,
   adapterFor as defaultAdapterFor,
   isComposesPartial,
-} from '@neetcode/core';
+} from '@neatcode/core';
 import type { EffectiveDecorator } from './decorators.js';
 import { readComposes } from './decorators.js';
 

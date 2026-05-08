@@ -36,7 +36,7 @@ const SKIP_DIRS = new Set([
   'dist',
   'build',
   'coverage',
-  '.neetcode',
+  '.neatcode',
 ]);
 
 export interface DiscoveredTsConfig {

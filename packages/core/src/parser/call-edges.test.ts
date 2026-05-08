@@ -28,7 +28,7 @@ describe('call edges (batch / type-resolved)', () => {
   const adapter = new TypeScriptAdapter();
 
   beforeEach(async () => {
-    tmpDir = await mkdtemp(join(tmpdir(), 'neetcode-calls-'));
+    tmpDir = await mkdtemp(join(tmpdir(), 'neatcode-calls-'));
     db = new Database(':memory:');
   });
 

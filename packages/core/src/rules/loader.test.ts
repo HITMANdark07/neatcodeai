@@ -1,6 +1,6 @@
 /**
  * Tests for the YAML rule loader. The loader is the entry point for
- * `.neetcode/skills.yaml` (and skills.local.yaml) into the rule engine.
+ * `.neatcode/skills.yaml` (and skills.local.yaml) into the rule engine.
  *
  * Behaviour locked here:
  *   - Top-level shape `{ rules: [...] }`.
@@ -19,7 +19,7 @@ describe('loadRules', () => {
   let tmpDir: string;
 
   beforeEach(async () => {
-    tmpDir = await mkdtemp(join(tmpdir(), 'neetcode-rules-loader-'));
+    tmpDir = await mkdtemp(join(tmpdir(), 'neatcode-rules-loader-'));
   });
   afterEach(async () => {
     await rm(tmpDir, { recursive: true, force: true });

@@ -7,7 +7,7 @@ description: "Use when the user expresses a rule (must / never / always / going 
 
 ## Overview
 
-Two entry points to the same destination — `.neetcode/skills.yaml`:
+Two entry points to the same destination — `.neatcode/skills.yaml`:
 
 1. **Per-utterance capture (the magic moment).** User mid-flow says "every controller method must have @Throttle going forward." The keyword classifier triggers, `propose_rule_from_prompt` structures the rule, the user confirms, the rule lands.
 2. **Bulk mining (the orientation moment).** Fresh repo, no captured rules yet. The user wants to know what conventions exist. Call `derive_candidates` to pull a graph snapshot, reason through it yourself, surface candidates conversationally, persist with `accept_derived_candidates`.
@@ -75,13 +75,13 @@ Present the proposal as a tight summary, NOT as a JSON dump. Use natural languag
 > - **require:** `RateLimit` annotation
 > - **scope:** new code only (existing methods grandfathered)
 >
-> Confirm to add this rule to `.neetcode/skills.yaml`? You can edit any field first.
+> Confirm to add this rule to `.neatcode/skills.yaml`? You can edit any field first.
 
 ### Step 3: Handle the user's response
 
 Three outcomes:
 
-**Confirm:** Append the rule (as returned by the tool) to `.neetcode/skills.yaml` under the `rules:` list. Acknowledge in one line: "Captured. The rule is now active for new code." Continue with whatever the user was working on.
+**Confirm:** Append the rule (as returned by the tool) to `.neatcode/skills.yaml` under the `rules:` list. Acknowledge in one line: "Captured. The rule is now active for new code." Continue with whatever the user was working on.
 
 **Edit:** Walk the user through the field they want to change. Common edits:
 - "scope to all" — change `scope: new` to `scope: all`
@@ -99,7 +99,7 @@ After each edit, re-present the updated proposal and ask for confirmation again.
 - Does not validate existing code against the new rule. That's `validating-diff`'s job, on the next change.
 - Does not run an LLM over the user's message. The classifier is regex-based; the proposer extracts noun phrases via simple heuristics; the user is the final arbiter of the structured form.
 - Does not call `validate_diff`. New rules apply going forward — `scope: new` is the default.
-- Does not write to `.neetcode/decisions/` on initial capture. Decisions are written only on supersession, via `validating-diff`.
+- Does not write to `.neatcode/decisions/` on initial capture. Decisions are written only on supersession, via `validating-diff`.
 
 ## Edge cases
 
@@ -107,19 +107,19 @@ After each edit, re-present the updated proposal and ask for confirmation again.
 Example: "I always feel like the tests take forever." `propose_rule_from_prompt` will return `{ proposed: null }`. Move on.
 
 **The proposal has the wrong primitive.**
-Example: user said "every handler must live in `handlers/`" and the tool returned `annotation-required` instead of `folder-naming-convention`. Walk the user through changing the primitive, then re-confirm. If the tool can't express what the user meant with the available primitives, say so plainly: "I can't express that with the rule primitives we have. Want to file it as a free-form note in `.neetcode/memory/` instead?"
+Example: user said "every handler must live in `handlers/`" and the tool returned `annotation-required` instead of `folder-naming-convention`. Walk the user through changing the primitive, then re-confirm. If the tool can't express what the user meant with the available primitives, say so plainly: "I can't express that with the rule primitives we have. Want to file it as a free-form note in `.neatcode/memory/` instead?"
 
 **Two rules in one sentence.**
 Example: "controllers must be in `controllers/` and must have rate limiters." Capture them as two separate rules, presenting both proposals before writing. Confirm each.
 
 **Conflicting existing rule.**
-If a rule with the same `id` already exists in `skills.yaml`, surface the conflict: "There's already a rule with id `controller-must-rate-limit`. Supersede it?" If yes, hand off to the supersede flow (recorded in `.neetcode/decisions/`). If no, ask for a new id.
+If a rule with the same `id` already exists in `skills.yaml`, surface the conflict: "There's already a rule with id `controller-must-rate-limit`. Supersede it?" If yes, hand off to the supersede flow (recorded in `.neatcode/decisions/`). If no, ask for a new id.
 
 ## Bulk mining flow (the orientation entry point)
 
 Use this branch when:
 
-- The user just ran `neetcode init` and asks "what should I do next?" / "what conventions exist here?" / "help me capture the rules" — AND `.neetcode/skills.yaml` is empty (or has only one or two rules from prior runs).
+- The user just ran `neatcode init` and asks "what should I do next?" / "what conventions exist here?" / "help me capture the rules" — AND `.neatcode/skills.yaml` is empty (or has only one or two rules from prior runs).
 - You're starting a fresh session, you just called `get_repo_overview`, and the overview shows zero or near-zero active rules. **Proactively** propose mining: "I notice this repo has no captured rules yet. Want me to look at the codebase and propose some?"
 - The user explicitly asks: "what would good rules look like for this repo?"
 

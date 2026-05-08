@@ -19,7 +19,7 @@ describe('injects edge target resolution', () => {
   const adapter = new TypeScriptAdapter();
 
   beforeEach(async () => {
-    tmpDir = await mkdtemp(join(tmpdir(), 'neetcode-injects-'));
+    tmpDir = await mkdtemp(join(tmpdir(), 'neatcode-injects-'));
     db = new Database(':memory:');
   });
   afterEach(async () => {

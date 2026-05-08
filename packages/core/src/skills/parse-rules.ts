@@ -1,5 +1,5 @@
 /**
- * Parser for the `.neetcode/skills.yaml` / `skills.local.yaml` format we
+ * Parser for the `.neatcode/skills.yaml` / `skills.local.yaml` format we
  * emit from `renderActiveRulesYaml`. We control the emitter so the
  * grammar is constrained:
  *

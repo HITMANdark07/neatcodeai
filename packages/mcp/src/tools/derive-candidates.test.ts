@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { Database } from '@neetcode/core';
+import { Database } from '@neatcode/core';
 import { handleDeriveCandidates } from './derive-candidates.js';
 import type { ServerContext } from '../context.js';
 
@@ -26,7 +26,7 @@ describe('derive_candidates handler', () => {
 
   beforeEach(() => {
     tmp = mkdtempSync(join(tmpdir(), 'ntc-derive-'));
-    mkdirSync(join(tmp, '.neetcode'));
+    mkdirSync(join(tmp, '.neatcode'));
     db = new Database(':memory:');
     // Seed a tiny graph so the snapshot has something interesting to summarize.
     for (let i = 0; i < 6; i++) {
@@ -68,7 +68,7 @@ describe('derive_candidates handler', () => {
 
   it('reflects active rules when skills.yaml is non-empty', async () => {
     writeFileSync(
-      join(tmp, '.neetcode', 'skills.yaml'),
+      join(tmp, '.neatcode', 'skills.yaml'),
       'rules:\n  - id: "decorator-required:Controller->ApiTags"\n    primitive: "decorator-required"\n    description: "x"\n    when:\n      kind: "class"\n      decorators_include: ["Controller"]\n    must:\n      decorator: "ApiTags"\n    scope: "new"\n',
     );
     const r = await handleDeriveCandidates({}, buildCtx(tmp, db));
@@ -79,7 +79,7 @@ describe('derive_candidates handler', () => {
 
   it('reflects rejected rules from skills.rejected.yaml', async () => {
     writeFileSync(
-      join(tmp, '.neetcode', 'skills.rejected.yaml'),
+      join(tmp, '.neatcode', 'skills.rejected.yaml'),
       'rejected:\n  - id: "naming-pattern:Foo->suffix:Bar"\n    rejected_at: "2026-01-01T00:00:00Z"\n',
     );
     const r = await handleDeriveCandidates({}, buildCtx(tmp, db));

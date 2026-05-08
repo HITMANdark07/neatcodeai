@@ -9,8 +9,8 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import type { Database } from '@neetcode/core';
-import type { SkillCandidate } from '@neetcode/core';
+import type { Database } from '@neatcode/core';
+import type { SkillCandidate } from '@neatcode/core';
 import { handleAcceptProposedRule } from './accept-proposed-rule.js';
 import type { ServerContext } from '../context.js';
 
@@ -56,15 +56,15 @@ describe('accept_proposed_rule handler', () => {
   let tmp: string;
 
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), 'neetcode-mcp-accept-'));
-    mkdirSync(join(tmp, '.neetcode'));
+    tmp = mkdtempSync(join(tmpdir(), 'neatcode-mcp-accept-'));
+    mkdirSync(join(tmp, '.neatcode'));
   });
 
   afterEach(() => {
     rmSync(tmp, { recursive: true, force: true });
   });
 
-  it('writes a rule to .neetcode/skills.yaml on a fresh repo', async () => {
+  it('writes a rule to .neatcode/skills.yaml on a fresh repo', async () => {
     const ctx = buildCtx(tmp);
     const result = await handleAcceptProposedRule(
       { candidate: decoratorCandidate() },
@@ -75,11 +75,11 @@ describe('accept_proposed_rule handler', () => {
     expect(payload.ok).toBe(true);
     expect(payload.written).toBe(true);
     expect(payload.already_active).toBe(false);
-    expect(payload.path).toBe('.neetcode/skills.yaml');
+    expect(payload.path).toBe('.neatcode/skills.yaml');
     expect(payload.id).toBe('decorator-required:Controller->UseGuards');
     expect(payload.scope).toBe('new');
 
-    const file = readFileSync(join(tmp, '.neetcode', 'skills.yaml'), 'utf8');
+    const file = readFileSync(join(tmp, '.neatcode', 'skills.yaml'), 'utf8');
     expect(file).toContain('decorator-required:Controller->UseGuards');
     expect(file).toContain('UseGuards');
     expect(file).toContain('scope: "new"');
@@ -96,7 +96,7 @@ describe('accept_proposed_rule handler', () => {
     const payload = payloadOf(result);
     expect(payload.written).toBe(true);
 
-    const file = readFileSync(join(tmp, '.neetcode', 'skills.yaml'), 'utf8');
+    const file = readFileSync(join(tmp, '.neatcode', 'skills.yaml'), 'utf8');
     expect(file).toContain('decorator-required:Controller->UseGuards');
     expect(file).toContain('naming-pattern:Controller->suffix:Controller');
   });
@@ -115,7 +115,7 @@ describe('accept_proposed_rule handler', () => {
     expect(payload.ok).toBe(true);
 
     // File should still contain just one copy of the id (no duplicate).
-    const file = readFileSync(join(tmp, '.neetcode', 'skills.yaml'), 'utf8');
+    const file = readFileSync(join(tmp, '.neatcode', 'skills.yaml'), 'utf8');
     const matches = file.match(/decorator-required:Controller->UseGuards/g) ?? [];
     expect(matches.length).toBe(1);
   });
@@ -128,10 +128,10 @@ describe('accept_proposed_rule handler', () => {
     );
 
     const payload = payloadOf(result);
-    expect(payload.path).toBe('.neetcode/skills.local.yaml');
+    expect(payload.path).toBe('.neatcode/skills.local.yaml');
 
-    expect(existsSync(join(tmp, '.neetcode', 'skills.local.yaml'))).toBe(true);
-    expect(existsSync(join(tmp, '.neetcode', 'skills.yaml'))).toBe(false);
+    expect(existsSync(join(tmp, '.neatcode', 'skills.local.yaml'))).toBe(true);
+    expect(existsSync(join(tmp, '.neatcode', 'skills.yaml'))).toBe(false);
   });
 
   it('honors scope="all" in the persisted rule', async () => {
@@ -144,7 +144,7 @@ describe('accept_proposed_rule handler', () => {
     const payload = payloadOf(result);
     expect(payload.scope).toBe('all');
 
-    const file = readFileSync(join(tmp, '.neetcode', 'skills.yaml'), 'utf8');
+    const file = readFileSync(join(tmp, '.neatcode', 'skills.yaml'), 'utf8');
     expect(file).toContain('scope: "all"');
   });
 
@@ -152,7 +152,7 @@ describe('accept_proposed_rule handler', () => {
     // Simulate a pre-existing file written by a previous `skills accept` run.
     const seed =
       '# preset\nrules:\n  - id: "decorator-required:Controller->UseGuards"\n    primitive: "decorator-required"\n    description: "preset"\n    when:\n      kind: "class"\n      decorators_include: ["Controller"]\n    must:\n      decorator: "UseGuards"\n    scope: "new"\n';
-    writeFileSync(join(tmp, '.neetcode', 'skills.yaml'), seed);
+    writeFileSync(join(tmp, '.neatcode', 'skills.yaml'), seed);
 
     const ctx = buildCtx(tmp);
     const result = await handleAcceptProposedRule(

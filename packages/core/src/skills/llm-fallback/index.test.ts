@@ -25,7 +25,7 @@ const VALID_CANDIDATE_JSON = JSON.stringify({
 describe('proposeViaLlm', () => {
   let tmp: string;
   beforeEach(() => {
-    tmp = mkdtempSync(join(tmpdir(), 'neetcode-llm-'));
+    tmp = mkdtempSync(join(tmpdir(), 'neatcode-llm-'));
   });
   afterEach(() => {
     rmSync(tmp, { recursive: true, force: true });
@@ -122,13 +122,13 @@ describe('proposeViaLlm', () => {
     expect(r.source).toBe('error');
   });
 
-  it('writes telemetry rows to .neetcode/llm-fallback.log', async () => {
+  it('writes telemetry rows to .neatcode/llm-fallback.log', async () => {
     await proposeViaLlm('telemetry-prompt', {
       repoRoot: tmp,
       apiKey: 'k',
       fetchImpl: mockResponse(VALID_CANDIDATE_JSON),
     });
-    const logPath = join(tmp, '.neetcode', 'llm-fallback.log');
+    const logPath = join(tmp, '.neatcode', 'llm-fallback.log');
     expect(existsSync(logPath)).toBe(true);
     const log = readFileSync(logPath, 'utf8');
     expect(log).toContain('"source":"llm"');
@@ -142,7 +142,7 @@ describe('proposeViaLlm', () => {
       apiKey: 'k',
       fetchImpl: mockResponse(VALID_CANDIDATE_JSON),
     });
-    const log = readFileSync(join(tmp, '.neetcode', 'llm-fallback.log'), 'utf8');
+    const log = readFileSync(join(tmp, '.neatcode', 'llm-fallback.log'), 'utf8');
     expect(log).not.toContain('SECRET PROMPT');
     // Hash should be 64 hex chars
     expect(log).toMatch(/"prompt_hash":"[a-f0-9]{64}"/);
@@ -161,14 +161,14 @@ describe('proposeViaLlm', () => {
 });
 
 describe('isOptedIn', () => {
-  it('honors NEETCODE_LLM_FALLBACK=1', () => {
-    expect(isOptedIn({ NEETCODE_LLM_FALLBACK: '1' })).toBe(true);
-    expect(isOptedIn({ NEETCODE_LLM_FALLBACK: 'true' })).toBe(true);
+  it('honors NEATCODE_LLM_FALLBACK=1', () => {
+    expect(isOptedIn({ NEATCODE_LLM_FALLBACK: '1' })).toBe(true);
+    expect(isOptedIn({ NEATCODE_LLM_FALLBACK: 'true' })).toBe(true);
   });
 
   it('rejects everything else (including "0", "yes", undefined)', () => {
-    expect(isOptedIn({ NEETCODE_LLM_FALLBACK: '0' })).toBe(false);
-    expect(isOptedIn({ NEETCODE_LLM_FALLBACK: 'yes' })).toBe(false);
+    expect(isOptedIn({ NEATCODE_LLM_FALLBACK: '0' })).toBe(false);
+    expect(isOptedIn({ NEATCODE_LLM_FALLBACK: 'yes' })).toBe(false);
     expect(isOptedIn({})).toBe(false);
   });
 });

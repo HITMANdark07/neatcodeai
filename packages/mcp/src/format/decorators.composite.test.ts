@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Database, TypeScriptAdapter, indexRepo } from '@neetcode/core';
+import { Database, TypeScriptAdapter, indexRepo } from '@neatcode/core';
 import { effectiveDecorators } from './decorators.js';
 
 describe('effectiveDecorators (composite unfolding)', () => {
@@ -19,7 +19,7 @@ describe('effectiveDecorators (composite unfolding)', () => {
   const adapter = new TypeScriptAdapter();
 
   beforeEach(async () => {
-    tmpDir = await mkdtemp(join(tmpdir(), 'neetcode-comp-'));
+    tmpDir = await mkdtemp(join(tmpdir(), 'neatcode-comp-'));
     db = new Database(':memory:');
   });
   afterEach(async () => {

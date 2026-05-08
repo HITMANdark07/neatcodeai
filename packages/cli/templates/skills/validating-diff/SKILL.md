@@ -91,7 +91,7 @@ Bypass for this one change. The rule is not modified. The change saves. Future c
 
 Use when: the violation is a deliberate one-off, the user accepts the deviation, and they want the rule to keep applying everywhere else.
 
-Action: save the file, log nothing to `.neetcode/decisions/`. The exception is local to this turn.
+Action: save the file, log nothing to `.neatcode/decisions/`. The exception is local to this turn.
 
 ### 2. `exception_until`
 
@@ -99,11 +99,11 @@ Bypass and pin a date. The rule grows an `effective_until` field set to the user
 
 Use when: the rule will be enforceable later but isn't ready yet (e.g., a migration in progress).
 
-Action: ask the user "until what date?" (require ISO date). Update the rule in `.neetcode/skills.yaml` with `effective_until: <date>`. Save the file.
+Action: ask the user "until what date?" (require ISO date). Update the rule in `.neatcode/skills.yaml` with `effective_until: <date>`. Save the file.
 
 ### 3. `supersede`
 
-Replace the rule with a new version. The old rule's `effective_until` is set to today; a new rule is appended. A decision file is written to `.neetcode/decisions/YYYY-MM-DD-<rule-id>-superseded.md` recording the change.
+Replace the rule with a new version. The old rule's `effective_until` is set to today; a new rule is appended. A decision file is written to `.neatcode/decisions/YYYY-MM-DD-<rule-id>-superseded.md` recording the change.
 
 Use when: the rule itself is wrong or out of date.
 
@@ -111,7 +111,7 @@ Action:
 1. Ask the user for the new rule shape (often "what should the rule be instead?").
 2. Ask the user for a reason — REQUIRED. The reason goes into the decision file.
 3. Write the decision file with frontmatter (date, superseded_rule, new_rule_id, effective_from, reason, author).
-4. Update `.neetcode/skills.yaml`: add `effective_until` on the old rule, append the new rule.
+4. Update `.neatcode/skills.yaml`: add `effective_until` on the old rule, append the new rule.
 5. Re-run `validate_diff` with the same changes payload to confirm the change now clears the new rule.
 6. If the re-run is clean, save. If not, surface the new violations and repeat.
 
@@ -142,7 +142,7 @@ A change in flight will pass through `validate_diff` at least once. A change bei
 - Does not capture new rules. That's `capturing-conventions`.
 - Does not modify the rule on `exception_once` — single-shot exceptions are not recorded.
 - Does not auto-pick options. The user always decides.
-- Does not write to `.neetcode/decisions/` for `exception_once` or `exception_until`. Decisions are written only on `supersede`.
+- Does not write to `.neatcode/decisions/` for `exception_once` or `exception_until`. Decisions are written only on `supersede`.
 - **Does not gate every file write.** Calling per-write produces noise from intermediate states. See cadence guidance above.
 
 ## Edge cases
@@ -151,6 +151,6 @@ A change in flight will pass through `validate_diff` at least once. A change bei
 
 **The user picks `supersede` and the new rule still produces violations.** Re-run validate_diff after writing the new rule. If the change still violates, the user has two options: rewrite the change, or supersede again with a stricter shape. Don't infinite-loop — if the user supersedes twice in a row, ask "are we sure the rule is what we want it to be?"
 
-**`validate_diff` errors out (graph not built, file unparseable, etc.).** Do NOT swallow the error. Surface it to the user. They may need to run `neetcode sync` first.
+**`validate_diff` errors out (graph not built, file unparseable, etc.).** Do NOT swallow the error. Surface it to the user. They may need to run `neatcode sync` first.
 
 **Empty changes payload.** Skip the call. There's nothing to validate.

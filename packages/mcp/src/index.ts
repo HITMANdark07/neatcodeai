@@ -5,7 +5,7 @@ import { registerAll } from './tools/registry.js';
 
 const ctx = buildContext(process.cwd());
 
-const server = new McpServer({ name: 'neetcode-mcp', version: '0.1.0' });
+const server = new McpServer({ name: 'neatcode-mcp', version: '0.1.0' });
 
 registerAll(server, ctx);
 

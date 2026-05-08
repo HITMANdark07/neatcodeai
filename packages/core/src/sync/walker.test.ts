@@ -11,7 +11,7 @@ describe('walkFiles', () => {
   const adapter = new TypeScriptAdapter();
 
   beforeEach(async () => {
-    tmpDir = await mkdtemp(join(tmpdir(), 'neetcode-walk-'));
+    tmpDir = await mkdtemp(join(tmpdir(), 'neatcode-walk-'));
   });
 
   afterEach(async () => {
@@ -45,21 +45,21 @@ describe('walkFiles', () => {
     expect(await collect()).toEqual(['real.ts']);
   });
 
-  it('skips .git and .neetcode by default', async () => {
+  it('skips .git and .neatcode by default', async () => {
     await mkdir(join(tmpDir, '.git'), { recursive: true });
-    await mkdir(join(tmpDir, '.neetcode'), { recursive: true });
+    await mkdir(join(tmpDir, '.neatcode'), { recursive: true });
     await writeFile(join(tmpDir, '.git/HEAD.ts'), '');
-    await writeFile(join(tmpDir, '.neetcode/foo.ts'), '');
+    await writeFile(join(tmpDir, '.neatcode/foo.ts'), '');
     await writeFile(join(tmpDir, 'real.ts'), '');
 
     expect(await collect()).toEqual(['real.ts']);
   });
 
-  it('honours .neetcodeignore patterns', async () => {
+  it('honours .neatcodeignore patterns', async () => {
     await mkdir(join(tmpDir, 'generated'), { recursive: true });
     await writeFile(join(tmpDir, 'a.ts'), '');
     await writeFile(join(tmpDir, 'generated/b.ts'), '');
-    await writeFile(join(tmpDir, '.neetcodeignore'), 'generated/\n');
+    await writeFile(join(tmpDir, '.neatcodeignore'), 'generated/\n');
 
     expect(await collect()).toEqual(['a.ts']);
   });

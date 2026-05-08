@@ -122,9 +122,9 @@ describe('renderRepoOverview', () => {
 
   it('lists where-to-look pointers at the end', () => {
     const md = renderRepoOverview(baseData);
-    expect(md).toContain('`.neetcode/skills.yaml`');
-    expect(md).toContain('`.neetcode/skills.candidates.yaml`');
-    expect(md).toContain('`.neetcode/decisions.yaml`');
+    expect(md).toContain('`.neatcode/skills.yaml`');
+    expect(md).toContain('`.neatcode/skills.candidates.yaml`');
+    expect(md).toContain('`.neatcode/decisions.yaml`');
   });
 
   it('keeps output under ~2 KB for a typical repo', () => {

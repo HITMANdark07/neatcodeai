@@ -23,7 +23,7 @@ export type ViolationLocation =
   | { kind: 'file'; file_path: string };
 
 export interface ViolationSuggestions {
-  /** Record a one-shot exception in `.neetcode/decisions/`. */
+  /** Record a one-shot exception in `.neatcode/decisions/`. */
   exception: string;
   /** Record an exception that auto-expires (e.g. 14d). */
   time_bounded: string;
@@ -402,7 +402,7 @@ function mkViolation(
     location,
     message,
     suggestions: {
-      exception: `Record a one-shot exception for this change in .neetcode/decisions/.`,
+      exception: `Record a one-shot exception for this change in .neatcode/decisions/.`,
       time_bounded: `Record a time-bounded exception (e.g. 14 days) — flag will return after the window.`,
       supersede: `If this conflict is the new norm, supersede rule ${rule.id} with an updated definition.`,
       abort: `Abort the planned change and keep ${rule.id} as-is.`,

@@ -1,4 +1,4 @@
-# PRD — neetcode (OSS Repo Intelligence Engine)
+# PRD — neatcode (OSS Repo Intelligence Engine)
 
 **Version:** v0.2  
 **Date:** 2026-04-28
@@ -149,9 +149,9 @@ Generate repo-specific rules.
 CLI / MCP queries:
 
 ```bash
-neetcode ask "how auth works?"
-neetcode ask "where are refunds handled?"
-neetcode ask "show files related to subscriptions"
+neatcode ask "how auth works?"
+neatcode ask "where are refunds handled?"
+neatcode ask "show files related to subscriptions"
 ```
 
 ### Feature 4 — Validation Engine
@@ -226,7 +226,7 @@ System returns:
 ### Workflow D — Code Review Guardrail
 
 ```bash
-neetcode validate patch.diff
+neatcode validate patch.diff
 ```
 
 Returns violations against repo patterns.
@@ -303,7 +303,7 @@ repo -> package -> module -> file -> symbol
 ## 11. Suggested Repo Files
 
 ```text
-.neetcode/
+.neatcode/
   skills.json
   graph.db
   memory/
@@ -315,14 +315,14 @@ repo -> package -> module -> file -> symbol
 ## 12. CLI Commands
 
 ```bash
-neetcode init
-neetcode sync
-neetcode ask "<query>"
-neetcode skills
-neetcode validate <file.diff>
-neetcode note "<text>"
-neetcode decision add
-neetcode mcp
+neatcode init
+neatcode sync
+neatcode ask "<query>"
+neatcode skills
+neatcode validate <file.diff>
+neatcode note "<text>"
+neatcode decision add
+neatcode mcp
 ```
 
 ---

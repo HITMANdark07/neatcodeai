@@ -16,7 +16,7 @@ const inputSchema = {
 const argsSchema = z.object(inputSchema);
 
 const DESCRIPTION =
-  'Persist a fact, decision, constraint, or placeholder so future sessions remember it. Notes are appended (never overwritten) to .neetcode/memory/notes-YYYY-MM-DD.md, one file per UTC date. Call this when YOU OR THE USER surface context worth retaining beyond the current conversation — including: placeholder/stub code you shipped during autonomous work, judgment calls you made on your own that weren\'t in the prompt, surprising things you learned about the codebase, or anything the user explicitly says to remember. Date-based daily journal — for topic-based wiki entries use the `filing-knowledge` skill which writes one file per topic to `.neetcode/memory/<slug>.md`.';
+  'Persist a fact, decision, constraint, or placeholder so future sessions remember it. Notes are appended (never overwritten) to .neatcode/memory/notes-YYYY-MM-DD.md, one file per UTC date. Call this when YOU OR THE USER surface context worth retaining beyond the current conversation — including: placeholder/stub code you shipped during autonomous work, judgment calls you made on your own that weren\'t in the prompt, surprising things you learned about the codebase, or anything the user explicitly says to remember. Date-based daily journal — for topic-based wiki entries use the `filing-knowledge` skill which writes one file per topic to `.neatcode/memory/<slug>.md`.';
 
 interface AddNoteResponse {
   ok: true;
@@ -29,7 +29,7 @@ export async function handleAddNote(
   ctx: ServerContext,
 ) {
   if (!ctx.repo) {
-    return errorResult(ctx.repoError ?? 'No neetcode repo context.');
+    return errorResult(ctx.repoError ?? 'No neatcode repo context.');
   }
   const args = argsSchema.parse(raw);
 
@@ -37,9 +37,9 @@ export async function handleAddNote(
   const utcDate = now.toISOString().slice(0, 10);
   const timestamp = now.toISOString();
 
-  const relativePath = `.neetcode/memory/notes-${utcDate}.md`;
-  const memoryDir = join(ctx.repo.repoRoot, '.neetcode', 'memory');
-  const targetPath = join(ctx.repo.repoRoot, '.neetcode', 'memory', `notes-${utcDate}.md`);
+  const relativePath = `.neatcode/memory/notes-${utcDate}.md`;
+  const memoryDir = join(ctx.repo.repoRoot, '.neatcode', 'memory');
+  const targetPath = join(ctx.repo.repoRoot, '.neatcode', 'memory', `notes-${utcDate}.md`);
 
   const chunk = `\n## ${timestamp}\n\n${args.content}\n`;
 

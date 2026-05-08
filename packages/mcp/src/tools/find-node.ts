@@ -37,7 +37,7 @@ export async function handleFindNode(
   ctx: ServerContext,
 ) {
   if (!ctx.repo) {
-    return errorResult(ctx.repoError ?? 'No neetcode repo context.');
+    return errorResult(ctx.repoError ?? 'No neatcode repo context.');
   }
   const args = argsSchema.parse(raw);
 

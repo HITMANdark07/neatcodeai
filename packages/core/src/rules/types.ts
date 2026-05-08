@@ -1,7 +1,7 @@
 /**
  * v0.1.1 cross-language Rule schema.
  *
- * These types live in `.neetcode/skills.yaml` in user repos. The naming is
+ * These types live in `.neatcode/skills.yaml` in user repos. The naming is
  * deliberately language-neutral (`annotation`, not `decorator`) — a rule
  * authored against a TypeScript repo with `@Throttle` decorators describes
  * the same concept as a Python rule against `@throttle` annotations or a

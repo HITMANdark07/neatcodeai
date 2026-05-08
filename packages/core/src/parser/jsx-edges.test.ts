@@ -19,7 +19,7 @@ describe('renders edges (JSX-aware)', () => {
   const adapter = new TypeScriptAdapter();
 
   beforeEach(async () => {
-    tmpDir = await mkdtemp(join(tmpdir(), 'neetcode-jsx-'));
+    tmpDir = await mkdtemp(join(tmpdir(), 'neatcode-jsx-'));
     db = new Database(':memory:');
   });
   afterEach(async () => {

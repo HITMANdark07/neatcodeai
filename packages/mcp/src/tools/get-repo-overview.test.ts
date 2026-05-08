@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Database } from '@neetcode/core';
+import { Database } from '@neatcode/core';
 import { handleGetRepoOverview } from './get-repo-overview.js';
 import type { ServerContext } from '../context.js';
 
@@ -20,8 +20,8 @@ function buildCtx(db: Database, repoRoot = '/fake'): ServerContext {
 }
 
 function makeRepoDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'neetcode-overview-'));
-  mkdirSync(join(dir, '.neetcode'), { recursive: true });
+  const dir = mkdtempSync(join(tmpdir(), 'neatcode-overview-'));
+  mkdirSync(join(dir, '.neatcode'), { recursive: true });
   return dir;
 }
 
@@ -170,7 +170,7 @@ describe('get_repo_overview handler', () => {
     // /fake doesn't exist → both seeded files count as dirty
     expect(text).toContain('**Notice:**');
     expect(text).toContain('2 files changed since last sync');
-    expect(text).toContain('`neetcode sync`');
+    expect(text).toContain('`neatcode sync`');
     db.close();
   });
 
@@ -192,15 +192,15 @@ describe('get_repo_overview handler', () => {
   it('shows Skills section with active/candidates/rejected/unreviewed counts', async () => {
     const repoRoot = makeRepoDir();
     writeFileSync(
-      join(repoRoot, '.neetcode', 'skills.yaml'),
+      join(repoRoot, '.neatcode', 'skills.yaml'),
       'rules:\n  - id: "active-a"\n    primitive: "naming-pattern"\n',
     );
     writeFileSync(
-      join(repoRoot, '.neetcode', 'skills.candidates.yaml'),
+      join(repoRoot, '.neatcode', 'skills.candidates.yaml'),
       'candidates:\n  - id: "active-a"\n  - id: "rejected-b"\n  - id: "fresh-c"\n',
     );
     writeFileSync(
-      join(repoRoot, '.neetcode', 'skills.rejected.yaml'),
+      join(repoRoot, '.neatcode', 'skills.rejected.yaml'),
       'rejected:\n  - id: "rejected-b"\n    rejected_at: "2026-05-03T00:00:00Z"\n',
     );
 
@@ -221,11 +221,11 @@ describe('get_repo_overview handler', () => {
   it('omits the unreviewed prompt when everything has been reviewed', async () => {
     const repoRoot = makeRepoDir();
     writeFileSync(
-      join(repoRoot, '.neetcode', 'skills.yaml'),
+      join(repoRoot, '.neatcode', 'skills.yaml'),
       'rules:\n  - id: "x"\n    primitive: "naming-pattern"\n',
     );
     writeFileSync(
-      join(repoRoot, '.neetcode', 'skills.candidates.yaml'),
+      join(repoRoot, '.neatcode', 'skills.candidates.yaml'),
       'candidates:\n  - id: "x"\n',
     );
 

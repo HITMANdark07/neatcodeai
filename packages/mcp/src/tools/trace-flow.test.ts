@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Database, TypeScriptAdapter, indexRepo } from '@neetcode/core';
+import { Database, TypeScriptAdapter, indexRepo } from '@neatcode/core';
 import { handleTraceFlow } from './trace-flow.js';
 import type { ServerContext } from '../context.js';
 
@@ -26,7 +26,7 @@ describe('handleTraceFlow', () => {
   const adapter = new TypeScriptAdapter();
 
   beforeEach(() => {
-    tmpDir = mkdtempSync(join(tmpdir(), 'neetcode-trace-'));
+    tmpDir = mkdtempSync(join(tmpdir(), 'neatcode-trace-'));
     db = new Database(':memory:');
   });
   afterEach(() => {

@@ -1,12 +1,12 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { Database } from '@neetcode/core';
+import { Database } from '@neatcode/core';
 
 export function openReadOnlyDb(repoRoot: string): Database {
-  const dbPath = join(repoRoot, '.neetcode', 'graph.db');
+  const dbPath = join(repoRoot, '.neatcode', 'graph.db');
   if (!existsSync(dbPath)) {
     throw new Error(
-      `No neetcode index at ${dbPath}. Run 'neetcode sync' to create one.`,
+      `No neatcode index at ${dbPath}. Run 'neatcode sync' to create one.`,
     );
   }
   return new Database(dbPath, { readonly: true });

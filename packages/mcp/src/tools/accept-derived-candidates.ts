@@ -10,7 +10,7 @@ import {
   SKILL_CANDIDATE_SCHEMA,
   type RuleScope,
   type SkillCandidate,
-} from '@neetcode/core';
+} from '@neatcode/core';
 import type { ServerContext } from '../context.js';
 import { errorResult, jsonResult, type ToolDefinition } from './types.js';
 
@@ -32,7 +32,7 @@ const inputSchema = {
     .enum(['team', 'local'])
     .optional()
     .describe(
-      "Where to persist. 'team' (default) writes to .neetcode/skills.yaml; 'local' writes to .neetcode/skills.local.yaml (gitignored, personal).",
+      "Where to persist. 'team' (default) writes to .neatcode/skills.yaml; 'local' writes to .neatcode/skills.local.yaml (gitignored, personal).",
     ),
 };
 
@@ -65,7 +65,7 @@ export async function handleAcceptDerivedCandidates(
   ctx: ServerContext,
 ) {
   if (!ctx.repo) {
-    return errorResult(ctx.repoError ?? 'No neetcode repo context.');
+    return errorResult(ctx.repoError ?? 'No neatcode repo context.');
   }
   const args = argsSchema.parse(raw);
   const scope: RuleScope = args.scope ?? 'new';
@@ -74,7 +74,7 @@ export async function handleAcceptDerivedCandidates(
   const paths = skillsPaths(ctx.repo.repoRoot);
   const targetPath = target === 'local' ? paths.activeLocal : paths.activeTeam;
   const relativePath =
-    target === 'local' ? '.neetcode/skills.local.yaml' : '.neetcode/skills.yaml';
+    target === 'local' ? '.neatcode/skills.local.yaml' : '.neatcode/skills.yaml';
 
   const activeIds = readActiveRuleIds(targetPath);
   const rejectedIds = readRejectedIds(paths.rejected);

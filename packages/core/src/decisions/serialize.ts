@@ -1,5 +1,5 @@
 /**
- * Hand-rolled emitter + parser for `.neetcode/decisions.yaml`. Same
+ * Hand-rolled emitter + parser for `.neatcode/decisions.yaml`. Same
  * approach as skills/parse-rules.ts: we control the format and avoid
  * adding a YAML dependency.
  *

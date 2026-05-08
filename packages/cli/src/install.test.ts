@@ -22,7 +22,7 @@ describe('installClaude', () => {
   const fakeMcp = '/abs/path/to/mcp/dist/index.js';
 
   beforeEach(() => {
-    workDir = mkdtempSync(join(tmpdir(), 'neetcode-install-'));
+    workDir = mkdtempSync(join(tmpdir(), 'neatcode-install-'));
   });
 
   afterEach(() => {
@@ -42,7 +42,7 @@ describe('installClaude', () => {
     const cfg = readConfig();
     expect(cfg).toEqual({
       mcpServers: {
-        neetcode: { command: 'node', args: [fakeMcp] },
+        neatcode: { command: 'node', args: [fakeMcp] },
       },
     });
   });
@@ -65,7 +65,7 @@ describe('installClaude', () => {
     expect(cfg).toEqual({
       mcpServers: {
         other: { command: 'other-cmd', args: ['--flag'] },
-        neetcode: { command: 'node', args: [fakeMcp] },
+        neatcode: { command: 'node', args: [fakeMcp] },
       },
     });
   });
@@ -82,7 +82,7 @@ describe('installClaude', () => {
     installClaude({ targetDir: workDir, mcpBinaryPath: fakeMcp });
     const cfg = readConfig();
     expect(cfg.someOtherSetting).toEqual({ foo: 'bar' });
-    expect((cfg.mcpServers as Record<string, unknown>).neetcode).toEqual({
+    expect((cfg.mcpServers as Record<string, unknown>).neatcode).toEqual({
       command: 'node',
       args: [fakeMcp],
     });
@@ -99,7 +99,7 @@ describe('installClaude', () => {
 
     const cfg = readConfig();
     const servers = cfg.mcpServers as Record<string, { args: string[] }>;
-    expect(servers.neetcode!.args).toEqual(['/new/path/index.js']);
+    expect(servers.neatcode!.args).toEqual(['/new/path/index.js']);
   });
 
   it('reports mcpBinaryExists=false when the binary is missing', () => {
@@ -134,10 +134,10 @@ describe('installClaude', () => {
 
 describe('resolveMcpBinaryPath', () => {
   it('resolves to packages/mcp/dist/index.js next to the CLI', () => {
-    const cliUrl = 'file:///Users/shekhar/Desktop/neetcode/packages/cli/dist/index.js';
+    const cliUrl = 'file:///Users/shekhar/Desktop/neatcode/packages/cli/dist/index.js';
     const mcp = resolveMcpBinaryPath(cliUrl);
     expect(mcp).toBe(
-      '/Users/shekhar/Desktop/neetcode/packages/mcp/dist/index.js',
+      '/Users/shekhar/Desktop/neatcode/packages/mcp/dist/index.js',
     );
   });
 });
@@ -147,7 +147,7 @@ describe('CLAUDE.md merge', () => {
   const fakeMcp = '/abs/path/to/mcp/dist/index.js';
 
   beforeEach(() => {
-    workDir = mkdtempSync(join(tmpdir(), 'neetcode-claudemd-'));
+    workDir = mkdtempSync(join(tmpdir(), 'neatcode-claudemd-'));
   });
   afterEach(() => {
     rmSync(workDir, { recursive: true, force: true });
@@ -161,8 +161,8 @@ describe('CLAUDE.md merge', () => {
     const r = installClaude({ targetDir: workDir, mcpBinaryPath: fakeMcp });
     expect(r.claudeMd.action).toBe('created');
     const content = readClaudeMd();
-    expect(content).toContain('<!-- neetcode:start -->');
-    expect(content).toContain('<!-- neetcode:end -->');
+    expect(content).toContain('<!-- neatcode:start -->');
+    expect(content).toContain('<!-- neatcode:end -->');
     expect(content).toContain('propose_rule_from_prompt');
   });
 
@@ -174,7 +174,7 @@ describe('CLAUDE.md merge', () => {
     const content = readClaudeMd();
     expect(content).toContain('# My Project');
     expect(content).toContain('Some existing instructions here.');
-    expect(content).toContain('<!-- neetcode:start -->');
+    expect(content).toContain('<!-- neatcode:start -->');
   });
 
   it('re-running install updates the same delimited block (no duplication)', () => {
@@ -182,8 +182,8 @@ describe('CLAUDE.md merge', () => {
     const second = installClaude({ targetDir: workDir, mcpBinaryPath: fakeMcp });
     expect(second.claudeMd.action).toBe('updated');
     const content = readClaudeMd();
-    const startCount = (content.match(/<!-- neetcode:start -->/g) ?? []).length;
-    const endCount = (content.match(/<!-- neetcode:end -->/g) ?? []).length;
+    const startCount = (content.match(/<!-- neatcode:start -->/g) ?? []).length;
+    const endCount = (content.match(/<!-- neatcode:end -->/g) ?? []).length;
     expect(startCount).toBe(1);
     expect(endCount).toBe(1);
   });
@@ -204,7 +204,7 @@ describe('CLAUDE.md merge', () => {
     const b = mergeClaudeMd(workDir);
     expect(b.action).toBe('updated');
     const content = readClaudeMd();
-    const startCount = (content.match(/<!-- neetcode:start -->/g) ?? []).length;
+    const startCount = (content.match(/<!-- neatcode:start -->/g) ?? []).length;
     expect(startCount).toBe(1);
   });
 });
@@ -214,19 +214,19 @@ describe('uninstallClaude', () => {
   const fakeMcp = '/abs/path/to/mcp/dist/index.js';
 
   beforeEach(() => {
-    workDir = mkdtempSync(join(tmpdir(), 'neetcode-uninstall-'));
+    workDir = mkdtempSync(join(tmpdir(), 'neatcode-uninstall-'));
   });
   afterEach(() => {
     rmSync(workDir, { recursive: true, force: true });
   });
 
-  it('removes neetcode entry from .mcp.json but preserves other servers', () => {
-    // Set up: an .mcp.json with both neetcode and another entry.
+  it('removes neatcode entry from .mcp.json but preserves other servers', () => {
+    // Set up: an .mcp.json with both neatcode and another entry.
     writeFileSync(
       join(workDir, '.mcp.json'),
       JSON.stringify({
         mcpServers: {
-          neetcode: { command: 'node', args: [fakeMcp] },
+          neatcode: { command: 'node', args: [fakeMcp] },
           other: { command: 'node', args: ['/other'] },
         },
       }),
@@ -237,7 +237,7 @@ describe('uninstallClaude', () => {
       mcpServers: Record<string, unknown>;
     };
     expect(cfg.mcpServers).toHaveProperty('other');
-    expect(cfg.mcpServers).not.toHaveProperty('neetcode');
+    expect(cfg.mcpServers).not.toHaveProperty('neatcode');
   });
 
   it('removes the delimited block from CLAUDE.md but preserves the rest', () => {
@@ -249,7 +249,7 @@ describe('uninstallClaude', () => {
     const content = readFileSync(join(workDir, 'CLAUDE.md'), 'utf8');
     expect(content).toContain('# My Project');
     expect(content).toContain('Some existing notes.');
-    expect(content).not.toContain('<!-- neetcode:start -->');
+    expect(content).not.toContain('<!-- neatcode:start -->');
     expect(content).not.toContain('propose_rule_from_prompt');
   });
 
@@ -274,7 +274,7 @@ describe('skills install / uninstall', () => {
   const fakeMcp = '/abs/path/to/mcp/dist/index.js';
 
   beforeEach(() => {
-    workDir = mkdtempSync(join(tmpdir(), 'neetcode-skills-'));
+    workDir = mkdtempSync(join(tmpdir(), 'neatcode-skills-'));
   });
   afterEach(() => {
     rmSync(workDir, { recursive: true, force: true });
@@ -400,7 +400,7 @@ describe('skills install / uninstall', () => {
   });
 
   it('throws if a bundled skill template is missing', () => {
-    const stubDir = mkdtempSync(join(tmpdir(), 'neetcode-stub-templates-'));
+    const stubDir = mkdtempSync(join(tmpdir(), 'neatcode-stub-templates-'));
     try {
       // Create only some of the expected skills; installer should fail loudly.
       mkdirSync(join(stubDir, 'brainstorming'), { recursive: true });
@@ -414,10 +414,10 @@ describe('skills install / uninstall', () => {
 
 describe('resolveSkillsTemplateDir', () => {
   it('resolves to packages/cli/templates/skills next to the dist binary', () => {
-    const cliUrl = 'file:///Users/shekhar/Desktop/neetcode/packages/cli/dist/index.js';
+    const cliUrl = 'file:///Users/shekhar/Desktop/neatcode/packages/cli/dist/index.js';
     const dir = resolveSkillsTemplateDir(cliUrl);
     expect(dir).toBe(
-      '/Users/shekhar/Desktop/neetcode/packages/cli/templates/skills',
+      '/Users/shekhar/Desktop/neatcode/packages/cli/templates/skills',
     );
   });
 });

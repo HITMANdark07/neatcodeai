@@ -1,6 +1,6 @@
 import { statSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Database } from '@neetcode/core';
+import type { Database } from '@neatcode/core';
 
 export interface Staleness {
   last_sync_at: string | null;
@@ -13,7 +13,7 @@ export interface Staleness {
  * Staleness signal combining time-since-sync with a true mtime-based dirty count.
  * `dirty_file_count` is the number of indexed files whose disk mtime is newer than
  * their last_indexed_at, plus any files that have disappeared from disk. When > 0
- * the index is genuinely behind reality and `neetcode sync` should be run.
+ * the index is genuinely behind reality and `neatcode sync` should be run.
  */
 export function computeStaleness(db: Database, repoRoot: string): Staleness {
   const files = db.allIndexedFiles();

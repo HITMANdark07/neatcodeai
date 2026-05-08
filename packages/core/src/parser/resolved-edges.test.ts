@@ -23,7 +23,7 @@ describe('resolved edges (Fix 1+2) and exports (Fix 3) and decorator_args (Fix 4
   const adapter = new TypeScriptAdapter();
 
   beforeEach(async () => {
-    tmpDir = await mkdtemp(join(tmpdir(), 'neetcode-resolved-'));
+    tmpDir = await mkdtemp(join(tmpdir(), 'neatcode-resolved-'));
     db = new Database(':memory:');
   });
   afterEach(async () => {

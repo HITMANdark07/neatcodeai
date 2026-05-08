@@ -16,7 +16,7 @@ import {
   // Violation shape (per spec §4) is the job of Tasks 9–10. Until then we
   // keep the old import via the alias.
   type EngineViolation as Violation,
-} from '@neetcode/core';
+} from '@neatcode/core';
 import type { ServerContext } from '../context.js';
 import { errorResult, jsonResult, type ToolDefinition } from './types.js';
 
@@ -57,7 +57,7 @@ const inputSchema = {
 const argsSchema = z.object(inputSchema);
 
 const DESCRIPTION =
-  "Validate planned changes against the active repo rules in .neetcode/skills.yaml + skills.local.yaml. Pass `changes: [{path, content}]` with the file contents you intend to write — the server re-parses them, splices into a virtual graph, and reports rule violations. With scope:'new' rules (the default), pre-existing violations in the same files are grandfathered and silent. Pass no arguments to run a whole-repo baseline check. Each violation includes a `suggestions` block describing the four resolution options: one-shot exception, time-bounded exception, supersede the rule, or abort the change. Decide with the user before persisting any of them.";
+  "Validate planned changes against the active repo rules in .neatcode/skills.yaml + skills.local.yaml. Pass `changes: [{path, content}]` with the file contents you intend to write — the server re-parses them, splices into a virtual graph, and reports rule violations. With scope:'new' rules (the default), pre-existing violations in the same files are grandfathered and silent. Pass no arguments to run a whole-repo baseline check. Each violation includes a `suggestions` block describing the four resolution options: one-shot exception, time-bounded exception, supersede the rule, or abort the change. Decide with the user before persisting any of them.";
 
 interface ValidateDiffResponse {
   mode: 'repo' | 'diff';
@@ -85,7 +85,7 @@ function truncate(violations: Violation[], limit: number): { kept: Violation[]; 
 }
 
 const OPTIONS = {
-  exception: 'Append a one-shot exception to .neetcode/decisions/ for this change.',
+  exception: 'Append a one-shot exception to .neatcode/decisions/ for this change.',
   time_bounded: 'Append a time-bounded exception (default 14 days) — rule re-fires after expiry.',
   supersede: 'Replace the rule definition with one that admits this change as the new norm.',
   abort: 'Abort the change. Rule stays as-is; planned diff is rejected.',
@@ -96,7 +96,7 @@ export async function handleValidateDiff(
   ctx: ServerContext,
 ) {
   if (!ctx.repo) {
-    return errorResult(ctx.repoError ?? 'No neetcode repo context.');
+    return errorResult(ctx.repoError ?? 'No neatcode repo context.');
   }
   const args = argsSchema.parse(raw);
 
@@ -114,7 +114,7 @@ export async function handleValidateDiff(
       truncated: false,
       options: OPTIONS,
       message:
-        'No active rules configured. Run `neetcode skills accept --all` to promote candidates first.',
+        'No active rules configured. Run `neatcode skills accept --all` to promote candidates first.',
     });
   }
 

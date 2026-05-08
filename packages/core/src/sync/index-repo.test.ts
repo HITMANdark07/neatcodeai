@@ -12,7 +12,7 @@ describe('indexRepo', () => {
   const adapter = new TypeScriptAdapter();
 
   beforeEach(async () => {
-    tmpDir = await mkdtemp(join(tmpdir(), 'neetcode-index-'));
+    tmpDir = await mkdtemp(join(tmpdir(), 'neatcode-index-'));
     db = new Database(':memory:');
   });
 
@@ -67,11 +67,11 @@ export class AuthService {}`,
     expect(r2.filesSkipped).toBe(0);
   });
 
-  it('respects .neetcodeignore', async () => {
+  it('respects .neatcodeignore', async () => {
     await mkdir(join(tmpDir, 'generated'), { recursive: true });
     await writeFile(join(tmpDir, 'a.ts'), 'export const X = 1;');
     await writeFile(join(tmpDir, 'generated/b.ts'), 'export const Y = 2;');
-    await writeFile(join(tmpDir, '.neetcodeignore'), 'generated/\n');
+    await writeFile(join(tmpDir, '.neatcodeignore'), 'generated/\n');
 
     const result = await indexRepo({ repoRoot: tmpDir, db, adapter });
     expect(result.filesIndexed).toBe(1);

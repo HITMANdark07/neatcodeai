@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Database } from '@neetcode/core';
+import { Database } from '@neatcode/core';
 import { handleProposeRule } from './propose-rule.js';
 import type { ServerContext } from '../context.js';
 
@@ -16,8 +16,8 @@ function buildCtx(db: Database, repoRoot: string): ServerContext {
 }
 
 function makeRepoDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'neetcode-propose-'));
-  mkdirSync(join(dir, '.neetcode'), { recursive: true });
+  const dir = mkdtempSync(join(tmpdir(), 'neatcode-propose-'));
+  mkdirSync(join(dir, '.neatcode'), { recursive: true });
   return dir;
 }
 
@@ -58,7 +58,7 @@ describe('handleProposeRule', () => {
   it('flags already_active when the proposed rule is already in skills.yaml', async () => {
     const repoRoot = makeRepoDir();
     writeFileSync(
-      join(repoRoot, '.neetcode', 'skills.yaml'),
+      join(repoRoot, '.neatcode', 'skills.yaml'),
       'rules:\n  - id: "decorator-required:Controller->UseGuards"\n    primitive: "decorator-required"\n',
     );
     const db = new Database(':memory:');
@@ -75,7 +75,7 @@ describe('handleProposeRule', () => {
   it('flags previously_rejected when the proposed rule is in rejected.yaml', async () => {
     const repoRoot = makeRepoDir();
     writeFileSync(
-      join(repoRoot, '.neetcode', 'skills.rejected.yaml'),
+      join(repoRoot, '.neatcode', 'skills.rejected.yaml'),
       'rejected:\n  - id: "decorator-required:Controller->UseGuards"\n    rejected_at: "2026-05-03T00:00:00Z"\n',
     );
     const db = new Database(':memory:');

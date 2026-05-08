@@ -16,9 +16,9 @@ import type {
 const ACTIVE_HEADER = `Active rules for this repo. Edit freely.
 - 'rules' is the source of truth for the validator.
 - 'scope: new' grandfathers existing code; 'scope: all' checks everything.
-- Promoted via 'neetcode skills accept <id>' from skills.candidates.yaml.`;
+- Promoted via 'neatcode skills accept <id>' from skills.candidates.yaml.`;
 
-const REJECTED_HEADER = `Candidates the user explicitly rejected. \`neetcode skills derive\`
+const REJECTED_HEADER = `Candidates the user explicitly rejected. \`neatcode skills derive\`
 reads this list and skips rejected ids on every run, so stale candidates
 don't keep coming back. Generated and maintained by the CLI — safe to
 hand-edit.`;

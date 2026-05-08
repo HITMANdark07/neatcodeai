@@ -1,5 +1,5 @@
-import type { AskHit } from '@neetcode/core';
-import type { EdgeKind, NodeKind, Confidence } from '@neetcode/core';
+import type { AskHit } from '@neatcode/core';
+import type { EdgeKind, NodeKind, Confidence } from '@neatcode/core';
 import type { EffectiveDecorator } from './decorators.js';
 
 export interface FormattedEdge {

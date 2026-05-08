@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { Database } from '@neetcode/core';
+import { Database } from '@neatcode/core';
 import { handleGetRules } from './get-rules.js';
 import type { ServerContext } from '../context.js';
 
@@ -46,8 +46,8 @@ function seedNestRepo(db: Database): void {
 }
 
 function makeRepoDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), 'neetcode-get-rules-'));
-  mkdirSync(join(dir, '.neetcode'), { recursive: true });
+  const dir = mkdtempSync(join(tmpdir(), 'neatcode-get-rules-'));
+  mkdirSync(join(dir, '.neatcode'), { recursive: true });
   return dir;
 }
 
@@ -62,11 +62,11 @@ describe('handleGetRules', () => {
     const db = new Database(':memory:');
     seedNestRepo(db);
     writeFileSync(
-      join(repoRoot, '.neetcode', 'skills.yaml'),
+      join(repoRoot, '.neatcode', 'skills.yaml'),
       'rules:\n  - id: "rule-team-a"\n    primitive: "naming-pattern"\n',
     );
     writeFileSync(
-      join(repoRoot, '.neetcode', 'skills.local.yaml'),
+      join(repoRoot, '.neatcode', 'skills.local.yaml'),
       'rules:\n  - id: "rule-local-x"\n    primitive: "naming-pattern"\n',
     );
 
@@ -86,7 +86,7 @@ describe('handleGetRules', () => {
     seedNestRepo(db);
     // Pre-populate with the suffix rule to mark it already_active
     writeFileSync(
-      join(repoRoot, '.neetcode', 'skills.yaml'),
+      join(repoRoot, '.neatcode', 'skills.yaml'),
       'rules:\n  - id: "naming-pattern:Controller->suffix:Controller"\n    primitive: "naming-pattern"\n',
     );
 
@@ -107,7 +107,7 @@ describe('handleGetRules', () => {
     const db = new Database(':memory:');
     seedNestRepo(db);
     writeFileSync(
-      join(repoRoot, '.neetcode', 'skills.rejected.yaml'),
+      join(repoRoot, '.neatcode', 'skills.rejected.yaml'),
       'rejected:\n  - id: "naming-pattern:Controller->suffix:Controller"\n    rejected_at: "2026-05-03T00:00:00Z"\n',
     );
 

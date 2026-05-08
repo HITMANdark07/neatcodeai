@@ -15,7 +15,7 @@
  */
 
 import { z } from 'zod';
-import type { NodeRow } from '@neetcode/core';
+import type { NodeRow } from '@neatcode/core';
 import type { ServerContext } from '../context.js';
 import { effectiveDecorators, type EffectiveDecorator } from '../format/decorators.js';
 import { errorResult, jsonResult, type ToolDefinition } from './types.js';
@@ -89,7 +89,7 @@ export async function handleTraceFlow(
   ctx: ServerContext,
 ) {
   if (!ctx.repo) {
-    return errorResult(ctx.repoError ?? 'No neetcode repo context.');
+    return errorResult(ctx.repoError ?? 'No neatcode repo context.');
   }
   const args = argsSchema.parse(raw);
   const maxDepth = args.max_depth ?? DEFAULT_DEPTH;

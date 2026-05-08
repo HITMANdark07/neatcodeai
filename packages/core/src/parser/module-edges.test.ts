@@ -18,7 +18,7 @@ describe('@Module decorator edge emission', () => {
   const adapter = new TypeScriptAdapter();
 
   beforeEach(async () => {
-    tmpDir = await mkdtemp(join(tmpdir(), 'neetcode-module-'));
+    tmpDir = await mkdtemp(join(tmpdir(), 'neatcode-module-'));
     db = new Database(':memory:');
   });
   afterEach(async () => {

@@ -8,7 +8,7 @@ import {
   appendRuleBlock,
   type RuleScope,
   type SkillCandidate,
-} from '@neetcode/core';
+} from '@neatcode/core';
 import type { ServerContext } from '../context.js';
 import { errorResult, jsonResult, type ToolDefinition } from './types.js';
 
@@ -104,14 +104,14 @@ const inputSchema = {
     .enum(['team', 'local'])
     .optional()
     .describe(
-      "Where to persist the rule. 'team' (default) writes to .neetcode/skills.yaml (committed). 'local' writes to .neetcode/skills.local.yaml (gitignored, personal).",
+      "Where to persist the rule. 'team' (default) writes to .neatcode/skills.yaml (committed). 'local' writes to .neatcode/skills.local.yaml (gitignored, personal).",
     ),
 };
 
 const argsSchema = z.object(inputSchema);
 
 const DESCRIPTION =
-  "Persist a rule the user just confirmed into the active rules file. Call this AFTER the user agrees to a proposal returned by `propose_rule_from_prompt` — pass the same `proposed_rule` object back as `candidate`. Defaults: target='team' (writes to .neetcode/skills.yaml, gets committed and shared with the team), scope='new' (existing violators are grandfathered). Use target='local' for personal preferences. Idempotent: re-accepting an already-active id is a no-op and returns `already_active: true`.";
+  "Persist a rule the user just confirmed into the active rules file. Call this AFTER the user agrees to a proposal returned by `propose_rule_from_prompt` — pass the same `proposed_rule` object back as `candidate`. Defaults: target='team' (writes to .neatcode/skills.yaml, gets committed and shared with the team), scope='new' (existing violators are grandfathered). Use target='local' for personal preferences. Idempotent: re-accepting an already-active id is a no-op and returns `already_active: true`.";
 
 interface AcceptResponse {
   ok: true;
@@ -129,7 +129,7 @@ export async function handleAcceptProposedRule(
   ctx: ServerContext,
 ) {
   if (!ctx.repo) {
-    return errorResult(ctx.repoError ?? 'No neetcode repo context.');
+    return errorResult(ctx.repoError ?? 'No neatcode repo context.');
   }
   const args = argsSchema.parse(raw);
   const scope: RuleScope = args.scope ?? 'new';
@@ -138,7 +138,7 @@ export async function handleAcceptProposedRule(
   const paths = skillsPaths(ctx.repo.repoRoot);
   const targetPath = target === 'local' ? paths.activeLocal : paths.activeTeam;
   const relativePath =
-    target === 'local' ? '.neetcode/skills.local.yaml' : '.neetcode/skills.yaml';
+    target === 'local' ? '.neatcode/skills.local.yaml' : '.neatcode/skills.yaml';
 
   // The Zod-parsed shape is structurally a SkillCandidate; cast for the
   // pure-transform helpers in core which expect the canonical type.

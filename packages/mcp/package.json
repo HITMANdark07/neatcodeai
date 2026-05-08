@@ -1,11 +1,11 @@
 {
-  "name": "@neetcode/mcp",
+  "name": "@neatcode/mcp",
   "version": "0.0.0",
-  "description": "neetcode MCP server",
+  "description": "neatcode MCP server",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "neetcode-mcp": "./dist/index.js"
+    "neatcode-mcp": "./dist/index.js"
   },
   "files": [
     "dist"
@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "@neetcode/core": "workspace:*",
+    "@neatcode/core": "workspace:*",
     "zod": "^4.4.1"
   }
 }

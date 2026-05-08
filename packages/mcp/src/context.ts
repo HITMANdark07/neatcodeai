@@ -1,5 +1,5 @@
 import { join } from 'node:path';
-import type { Database } from '@neetcode/core';
+import type { Database } from '@neatcode/core';
 import type { Logger } from './log.js';
 import { createLogger } from './log.js';
 import { openReadOnlyDb } from './db.js';
@@ -21,11 +21,11 @@ export function buildContext(cwd: string): ServerContext {
   const repoRoot = findRepoRoot(cwd);
   if (!repoRoot) {
     const log = createLogger();
-    const repoError = `No .neetcode/ directory found by walking up from ${cwd}. Run 'neetcode init' first.`;
+    const repoError = `No .neatcode/ directory found by walking up from ${cwd}. Run 'neatcode init' first.`;
     log.warn('repo not found', { cwd });
     return { cwd, log, repo: null, repoError };
   }
-  const log = createLogger({ filePath: join(repoRoot, '.neetcode', 'mcp.log') });
+  const log = createLogger({ filePath: join(repoRoot, '.neatcode', 'mcp.log') });
   try {
     const db = openReadOnlyDb(repoRoot);
     log.info('repo opened', { repoRoot });

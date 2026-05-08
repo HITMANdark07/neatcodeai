@@ -10,7 +10,7 @@ import {
   type Database,
   type RejectedEntry,
   type SkillCandidate,
-} from '@neetcode/core';
+} from '@neatcode/core';
 import type { ServerContext } from '../context.js';
 import { errorResult, jsonResult, type ToolDefinition } from './types.js';
 
@@ -26,7 +26,7 @@ const inputSchema = {
 const argsSchema = z.object(inputSchema);
 
 const DESCRIPTION =
-  "Curation tool for repo conventions. Returns the active rules in skills.yaml + skills.local.yaml, all unrejected candidates from the heuristic miner (each enriched with sample_matches paths and already_active / previously_rejected flags), the rejected list with timestamps, and a small repo_context (frameworks detected from package.json, top-level package layout, file counts per folder). Call this when the user wants to review or promote skill candidates — then shell out to `neetcode skills accept <id>` or `neetcode skills reject <id>` for writes. The candidates were mined deterministically from the graph; you do the judgement on which to promote.";
+  "Curation tool for repo conventions. Returns the active rules in skills.yaml + skills.local.yaml, all unrejected candidates from the heuristic miner (each enriched with sample_matches paths and already_active / previously_rejected flags), the rejected list with timestamps, and a small repo_context (frameworks detected from package.json, top-level package layout, file counts per folder). Call this when the user wants to review or promote skill candidates — then shell out to `neatcode skills accept <id>` or `neatcode skills reject <id>` for writes. The candidates were mined deterministically from the graph; you do the judgement on which to promote.";
 
 interface GetRulesResponse {
   active_rules: ActiveRuleSummary[];
@@ -60,7 +60,7 @@ export async function handleGetRules(
   ctx: ServerContext,
 ) {
   if (!ctx.repo) {
-    return errorResult(ctx.repoError ?? 'No neetcode repo context.');
+    return errorResult(ctx.repoError ?? 'No neatcode repo context.');
   }
   const args = argsSchema.parse(raw);
   const includeRepoContext = args.include_repo_context ?? true;
@@ -88,7 +88,7 @@ export async function handleGetRules(
   const rejectedIdSet = new Set(rejected.map((e) => e.id));
 
   // Mine at derive()'s default threshold so the candidates the agent sees
-  // here mirror what's in `.neetcode/skills.candidates.yaml`. Rejected ids
+  // here mirror what's in `.neatcode/skills.candidates.yaml`. Rejected ids
   // are filtered out of derive() upstream.
   const result = derive(db, {
     maxCandidates: 200,

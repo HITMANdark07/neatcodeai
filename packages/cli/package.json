@@ -1,11 +1,11 @@
 {
-  "name": "@neetcode/cli",
+  "name": "@neatcode/cli",
   "version": "0.0.0",
-  "description": "neetcode CLI",
+  "description": "neatcode CLI",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "neetcode": "./dist/index.js"
+    "neatcode": "./dist/index.js"
   },
   "files": ["dist", "templates"],
   "scripts": {
@@ -14,7 +14,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@neetcode/core": "workspace:*",
+    "@neatcode/core": "workspace:*",
     "commander": "^12.1.0"
   }
 }

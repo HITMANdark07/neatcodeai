@@ -135,7 +135,7 @@ describe('TypeScriptAdapter — rule-engine integration', () => {
     let db: Database;
 
     beforeEach(async () => {
-      tmpDir = await mkdtemp(join(tmpdir(), 'neetcode-parsesource-'));
+      tmpDir = await mkdtemp(join(tmpdir(), 'neatcode-parsesource-'));
       db = new Database(':memory:');
     });
     afterEach(async () => {

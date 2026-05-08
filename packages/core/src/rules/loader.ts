@@ -1,8 +1,8 @@
 /**
  * YAML loader for the v0.1.1 rule schema.
  *
- * Reads the file at `yamlPath` (typically `.neetcode/skills.yaml` or
- * `.neetcode/skills.local.yaml`), parses it with the `yaml` package
+ * Reads the file at `yamlPath` (typically `.neatcode/skills.yaml` or
+ * `.neatcode/skills.local.yaml`), parses it with the `yaml` package
  * already used elsewhere in core, then validates each rule entry with
  * Zod.
  *

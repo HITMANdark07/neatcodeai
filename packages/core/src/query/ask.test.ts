@@ -13,7 +13,7 @@ describe('ask', () => {
   const adapter = new TypeScriptAdapter();
 
   beforeEach(async () => {
-    tmpDir = await mkdtemp(join(tmpdir(), 'neetcode-ask-'));
+    tmpDir = await mkdtemp(join(tmpdir(), 'neatcode-ask-'));
     db = new Database(':memory:');
     await mkdir(join(tmpDir, 'src/auth'), { recursive: true });
     await mkdir(join(tmpDir, 'src/billing'), { recursive: true });

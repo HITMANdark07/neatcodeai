@@ -7,7 +7,7 @@ import { toRelativePosix } from '../util/paths.js';
 export const DEFAULT_IGNORES: readonly string[] = [
   'node_modules/',
   '.git/',
-  '.neetcode/',
+  '.neatcode/',
   'dist/',
   'build/',
   'coverage/',
@@ -27,7 +27,7 @@ export interface WalkOptions {
    */
   adapter?: LanguageAdapter;
   adapters?: readonly LanguageAdapter[];
-  /** Extra ignore patterns merged on top of DEFAULT_IGNORES + .neetcodeignore */
+  /** Extra ignore patterns merged on top of DEFAULT_IGNORES + .neatcodeignore */
   extraIgnore?: readonly string[];
 }
 
@@ -40,10 +40,10 @@ export async function* walkFiles(opts: WalkOptions): AsyncGenerator<string> {
   }
 
   try {
-    const content = await readFile(join(root, '.neetcodeignore'), 'utf-8');
+    const content = await readFile(join(root, '.neatcodeignore'), 'utf-8');
     if (content.trim()) ig.add(content);
   } catch {
-    // .neetcodeignore is optional
+    // .neatcodeignore is optional
   }
 
   const adapters: readonly LanguageAdapter[] = opts.adapters

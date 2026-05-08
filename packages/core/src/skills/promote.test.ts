@@ -180,7 +180,7 @@ describe('extractIds', () => {
 
 describe('appendRuleBlock', () => {
   function tmpFile(): string {
-    const dir = mkdtempSync(join(tmpdir(), 'neetcode-promote-'));
+    const dir = mkdtempSync(join(tmpdir(), 'neatcode-promote-'));
     return join(dir, 'skills.yaml');
   }
 
@@ -220,7 +220,7 @@ describe('appendRuleBlock', () => {
 
 describe('rejected file round-trip', () => {
   function tmpFile(): string {
-    const dir = mkdtempSync(join(tmpdir(), 'neetcode-rejected-'));
+    const dir = mkdtempSync(join(tmpdir(), 'neatcode-rejected-'));
     return join(dir, 'skills.rejected.yaml');
   }
 

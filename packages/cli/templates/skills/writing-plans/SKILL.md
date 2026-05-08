@@ -17,7 +17,7 @@ Assume they are a skilled developer, but know almost nothing about our toolset o
 
 This skill calls the `find_node` MCP tool to populate the Affected Symbols section.
 
-**Save plans to:** `.neetcode/plans/YYYY-MM-DD-<feature-name>.md`
+**Save plans to:** `.neatcode/plans/YYYY-MM-DD-<feature-name>.md`
 
 ## Scope Check
 
@@ -42,7 +42,7 @@ Every plan MUST include an "Affected Symbols" section that enumerates the symbol
 
 For each touched symbol, call the `find_node` MCP tool with the symbol's qualified_name. Capture the file path, line number, and qualified name from the result. Group entries by lifecycle (Created / Modified / Removed).
 
-**Format mirrors the format used in `.neetcode/plans/2026-05-06-v0.1.1.md`:**
+**Format mirrors the format used in `.neatcode/plans/2026-05-06-v0.1.1.md`:**
 
 ```markdown
 ## Affected Symbols
@@ -56,7 +56,7 @@ For each touched symbol, call the `find_node` MCP tool with the symbol's qualifi
 ### Modified
 
 - `packages/core/src/parser/language-adapter.ts` — add `getAnnotations`, `getAnnotationArgs` to `LanguageAdapter`
-- `packages/cli/src/commands/init.ts` — scaffold `.neetcode/plans/`, `.neetcode/specs/`
+- `packages/cli/src/commands/init.ts` — scaffold `.neatcode/plans/`, `.neatcode/specs/`
 
 ### Removed
 
@@ -177,4 +177,4 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 After saving the plan, hand off to the user:
 
-> "Plan saved to `.neetcode/plans/<filename>.md`. Affected Symbols section populated from the graph. Ready to execute task-by-task whenever you are."
+> "Plan saved to `.neatcode/plans/<filename>.md`. Affected Symbols section populated from the graph. Ready to execute task-by-task whenever you are."

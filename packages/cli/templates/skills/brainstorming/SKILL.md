@@ -52,7 +52,7 @@ You MUST create a task for each of these items and complete them in order:
 4. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
 5. **Propose 2-3 approaches** — with trade-offs and your recommendation
 6. **Present design** — in sections scaled to their complexity, get user approval after each section
-7. **Write design doc** — save to `.neetcode/specs/YYYY-MM-DD-<topic>-design.md` and commit
+7. **Write design doc** — save to `.neatcode/specs/YYYY-MM-DD-<topic>-design.md` and commit
 8. **Spec self-review** — quick inline check for placeholders, contradictions, ambiguity, scope
 9. **User reviews written spec** — ask user to review the spec file before proceeding
 10. **Transition to implementation** — invoke writing-plans skill to create implementation plan
@@ -103,7 +103,7 @@ You MUST create a task for each of these items and complete them in order:
 
 **Documentation:**
 
-- Write the validated design (spec) to `.neetcode/specs/YYYY-MM-DD-<topic>-design.md`
+- Write the validated design (spec) to `.neatcode/specs/YYYY-MM-DD-<topic>-design.md`
 - Commit the design document to git
 
 **Spec Self-Review:**
