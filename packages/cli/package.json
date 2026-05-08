@@ -3,6 +3,16 @@
   "version": "0.0.0",
   "description": "neatcode CLI",
   "license": "MIT",
+  "author": "Shekhar Kumar <shekharkumar235838@gmail.com>",
+  "keywords": ["neatcode", "cli", "mcp", "claude", "code-graph", "ai-coding"],
+  "homepage": "https://github.com/HitmanDark07/neatcode#readme",
+  "bugs": "https://github.com/HitmanDark07/neatcode/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HitmanDark07/neatcode.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": { "access": "public" },
   "type": "module",
   "bin": {
     "neatcode": "./dist/index.js"
