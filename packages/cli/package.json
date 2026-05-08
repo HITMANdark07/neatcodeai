@@ -1,6 +1,6 @@
 {
   "name": "@neatcodeai/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "neatcode CLI",
   "license": "MIT",
   "author": "Shekhar Kumar <shekharkumar235838@gmail.com>",
@@ -37,6 +37,7 @@
   },
   "dependencies": {
     "@neatcodeai/core": "workspace:*",
+    "@neatcodeai/mcp": "workspace:*",
     "commander": "^12.1.0"
   }
 }
