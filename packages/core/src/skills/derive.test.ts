@@ -103,4 +103,33 @@ describe('renderYaml', () => {
     const yaml = renderYaml(r);
     expect(yaml).toContain('candidates: []');
   });
+
+  it('emits annotation_absent for annotation-forbidden candidates', () => {
+    const r = {
+      candidates: [
+        {
+          id: 'annotation-forbidden:Controller>>!Deprecated',
+          primitive: 'annotation-forbidden' as const,
+          description: 'Classes with @Controller should not also carry @Deprecated',
+          when: { kind: 'class' as const, decorators_include: ['Controller'] },
+          must: { annotation_absent: 'Deprecated' },
+          evidence: { observed_in: 8, total_matches: 8, coverage: 1 },
+          confidence: 'high' as const,
+        },
+      ],
+      countsByPrimitive: {
+        'decorator-required': 0,
+        'annotation-forbidden': 1,
+        'import-forbidden': 0,
+        'edge-forbidden': 0,
+        'naming-pattern': 0,
+        'folder-naming-convention': 0,
+      },
+    };
+    const yaml = renderYaml(r);
+    expect(yaml).toContain('primitive: "annotation-forbidden"');
+    expect(yaml).toContain('annotation_absent: "Deprecated"');
+    // The must: block must not be empty.
+    expect(yaml).not.toMatch(/must:\s*\n\s*evidence:/);
+  });
 });

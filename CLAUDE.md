@@ -6,11 +6,11 @@ Guidance for Claude Code working in this repository.
 
 Monorepo scaffolded (pnpm workspaces + TypeScript + tsup + Vitest). Three packages under `packages/`:
 
-- `@neatcode/core` — parser, graph, sync, query (consumed by cli + mcp)
-- `@neatcode/cli` — binary `neatcode` (ESM, shebang via tsup banner)
-- `@neatcode/mcp` — MCP stdio server `neatcode-mcp` (4 tools wired)
+- `@neatcodeai/core` — parser, graph, sync, query (consumed by cli + mcp)
+- `@neatcodeai/cli` — binary `neatcode` (ESM, shebang via tsup banner)
+- `@neatcodeai/mcp` — MCP stdio server `neatcode-mcp` (11 tools wired)
 
-**Working end-to-end:** `neatcode init` + `neatcode sync` + `neatcode ask` against a TS repo (ts-morph parser → SQLite graph at `.neatcode/graph.db`), with file-hash cache, `.neatcodeignore` honoring, batched transactions, and confidence labels on nodes/edges. MCP server exposes `query_graph`, `find_node`, `add_note`, `get_repo_overview` over stdio. 57 tests passing across 13 files.
+**Working end-to-end:** `neatcode init` + `neatcode sync` + `neatcode ask` against a TS repo (ts-morph parser → SQLite graph at `.neatcode/graph.db`), with file-hash cache, `.neatcodeignore` honoring, batched transactions, and confidence labels on nodes/edges. MCP server exposes 11 tools over stdio (`query_graph`, `find_node`, `trace_flow`, `validate_diff`, `get_rules`, `propose_rule_from_prompt`, `accept_proposed_rule`, `derive_candidates`, `accept_derived_candidates`, `get_repo_overview`, `add_note`). Test suite via `pnpm test` (vitest).
 
 The PRD (`repo-brain-prd-v0.2.md`) is the spec; the locked v0.1 design lives in Claude memory (`project_v01_design.md`) and supersedes any conflicting line in this file.
 
@@ -28,7 +28,7 @@ pnpm clean                # remove dist/ from each package
 node packages/cli/dist/index.js --help
 ```
 
-`@neatcode/core` re-exports from `./dist/index.js` (ESM, dts emitted). `@neatcode/cli` and `@neatcode/mcp` depend on it via `workspace:*`.
+`@neatcodeai/core` re-exports from `./dist/index.js` (ESM, dts emitted). `@neatcodeai/mcp` depends on it via `workspace:*`. `@neatcodeai/cli` depends on **both** core and mcp (so `npm i -g @neatcodeai/cli` puts `neatcode` and `neatcode-mcp` on `PATH` in one shot — added in v0.1.1).
 
 ## MCP server: wiring to Claude Code
 
@@ -43,7 +43,6 @@ Server logs go to stderr and to `<repoRoot>/.neatcode/mcp.log`. The DB is opened
 - Node 20+, ESM only, TypeScript strict, `verbatimModuleSyntax: true`, `noUncheckedIndexedAccess: true`.
 - Each package extends `tsconfig.base.json`. tsup builds to `dist/`. CLI/MCP entries get a `#!/usr/bin/env node` banner.
 - Native build scripts (`better-sqlite3`, `esbuild`) are explicitly allow-listed via `pnpm.onlyBuiltDependencies`.
-- Reference repos live at `~/Desktop/refs/code-review-graph/` and `~/Desktop/refs/graphify/` (outside this project). Read for inspiration when implementing analogous features (schema, MCP tools, platform installers); do NOT depend on them at runtime or copy code wholesale.
 
 ## Product Context (locked v0.1)
 
@@ -54,7 +53,7 @@ Server logs go to stderr and to `<repoRoot>/.neatcode/mcp.log`. The DB is opened
 **Memory model:** Skills + decisions are unified via prompt-driven capture, not separate features.
 
 - `.neatcode/skills.yaml` (committed, team-shared) and `.neatcode/skills.local.yaml` (gitignored, personal) are the source of truth for active rules.
-- `.neatcode/decisions/` is an append-only timeline (every supersession recorded with `effective_from`).
+- `.neatcode/decisions.yaml` is an append-only timeline (every exception / supersession recorded with `effective_from`).
 - `.neatcode/memory/` is free-form Markdown tribal notes.
 - `.neatcode/REPO_OVERVIEW.md` is auto-generated each sync — the one-page assistant context.
 - `.neatcodeignore` at repo root (gitignore syntax) excludes paths.
@@ -67,25 +66,25 @@ Server logs go to stderr and to `<repoRoot>/.neatcode/mcp.log`. The DB is opened
 
 No framework rule packs (no Nest pack, no Django pack). Rules emerge per-repo.
 
-**Rule primitives (six):** `decorator-required`, `decorator-forbidden`, `import-forbidden`, `edge-forbidden`, `folder-naming-convention`, `naming-pattern`. Layer constraints expressed via `edge-forbidden`.
+**Rule primitives (six):** `decorator-required`, `annotation-forbidden`, `import-forbidden`, `edge-forbidden`, `folder-naming-convention`, `naming-pattern`. Layer constraints expressed via `edge-forbidden`.
 
 **Validation:** Bidirectional. Graph-based trigger (the diff the agent plans), not text matching. When a diff breaks a rule, four-option UX: one-time exception / time-bounded exception / supersede / abort. Default rule scope is `new` (grandfather existing code).
 
-**Interfaces:** CLI commands per PRD §12. MCP tools (post-v0.1, the original 7-lock has expired): `query_graph`, `find_node`, `get_rules`, `validate_diff`, `add_note`, `propose_rule_from_prompt`, `get_repo_overview`, `trace_flow`. Platform installers for v0.1: `neatcode {claude|cursor|codex} install`.
+**Interfaces:** CLI commands per PRD §12. MCP tools (post-v0.1, the original 7-lock has expired): `query_graph`, `find_node`, `get_rules`, `validate_diff`, `add_note`, `propose_rule_from_prompt`, `accept_proposed_rule`, `derive_candidates`, `accept_derived_candidates`, `get_repo_overview`, `trace_flow` — 11 total. Platform installers for v0.1: `neatcode {claude|cursor|codex} install`.
 
 **Tool surface policy:** the v0.1 7-lock prevented scope creep during initial buildout. Post-v0.1 (after the rule-lifecycle tools all shipped), the cap expired. New tools are still gatekept by design justification — each addition needs a use case the existing tools can't serve cleanly. `trace_flow` was the first post-v0.1 addition because flow traversal is conceptually distinct from `query_graph`'s search semantics, and folding it into a mode hurt discoverability.
 
 ## Build Priority
 
-1. ✅ AST parser (`@neatcode/core/src/parser/`) — ts-morph adapter, decorator-aware
-2. ✅ Graph schema + migrations (`@neatcode/core/src/schema/`) — SQLite tables per locked design
+1. ✅ AST parser (`@neatcodeai/core/src/parser/`) — ts-morph adapter, decorator-aware
+2. ✅ Graph schema + migrations (`@neatcodeai/core/src/schema/`) — SQLite tables per locked design
 3. ✅ `neatcode init` + `sync` (CLI) — parser → schema, file-hash cache, batched inserts
 4. ✅ `neatcode ask` (CLI) — graph traversal, deterministic, no LLM
-5. ⏳ Skill primitives + heuristic derivation — `neatcode skills derive` ships 3 of 6 primitives (decorator-required, naming-pattern suffix, folder-naming-convention); writes `.neatcode/skills.candidates.yaml`. Pending: decorator-forbidden, import-forbidden, edge-forbidden; auto-run on init; layered/sub-folder scoping
-6. ✅ MCP adapter — 4 of 7 tools live (`query_graph`, `find_node`, `add_note`, `get_repo_overview`); `get_rules`, `validate_diff`, `propose_rule_from_prompt` deferred until skills land
-7. Validation engine + four-option UX
-8. Platform installers — ✅ `neatcode claude install` (merges into `.mcp.json`); cursor / codex pending
-9. REPO_OVERVIEW.md generator + token benchmark
+5. ⏳ Skill primitives + heuristic derivation — `neatcode skills derive` ships 4 of 6 primitives (decorator-required, annotation-forbidden, naming-pattern with suffix + version-tag helpers, folder-naming-convention); writes `.neatcode/skills.candidates.yaml`; auto-runs on first `init`. Pending: `import-forbidden`, `edge-forbidden`; layered/sub-folder scoping.
+6. ✅ MCP adapter — 11 tools live (discovery: `query_graph`, `find_node`, `trace_flow`, `get_repo_overview`; rules: `get_rules`, `validate_diff`, `propose_rule_from_prompt`, `accept_proposed_rule`, `derive_candidates`, `accept_derived_candidates`; memory: `add_note`)
+7. ✅ Validation engine + four-option UX
+8. Platform installers — ✅ `neatcode claude install` (merges into `.mcp.json` + appends MCP guidance to `CLAUDE.md`); cursor / codex pending
+9. ✅ REPO_OVERVIEW.md generator (auto-written each sync)
 
 Cold-index strategy for v0.1 is single-threaded ts-morph + file-hash cache + batched transactions. Workers deferred until measurements show we need them. Dogfood target: Cal.com `apps/api/v2`.
 
@@ -97,7 +96,6 @@ Bias toward zero-config defaults and fast first-run feedback over completeness. 
 
 ## Hard Rules
 
-- Do not commit `code-review-graph/` or `graphify/` — gitignored on purpose.
 - Do not add framework rule packs (no Nest pack etc.). Rules derive per-repo.
 - Do not bake TS-isms into schema columns. Decorators / generics / JSX live in `extra` JSON.
 - Do not put absolute paths in `qualified_name`. Repo-root-relative only.

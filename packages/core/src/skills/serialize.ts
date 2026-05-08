@@ -50,6 +50,8 @@ function renderCandidate(c: SkillCandidate): string[] {
     lines.push(`      name_suffix: ${q(c.must.name_suffix)}`);
   } else if (c.primitive === 'folder-naming-convention') {
     lines.push(renderFileSuffix(c.must.file_suffix));
+  } else if (c.primitive === 'annotation-forbidden') {
+    lines.push(`      annotation_absent: ${q(c.must.annotation_absent)}`);
   }
 
   lines.push(`    evidence:`);
