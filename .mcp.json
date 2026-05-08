@@ -2,7 +2,7 @@
   "mcpServers": {
     "neatcode": {
       "command": "node",
-      "args": ["/Users/shekhar/Desktop/neatcode/packages/mcp/dist/index.js"]
+      "args": ["./packages/mcp/dist/index.js"]
     }
   }
 }
