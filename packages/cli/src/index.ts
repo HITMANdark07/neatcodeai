@@ -30,7 +30,6 @@ import {
   readDecisions,
   renderDecisionsYaml,
   writeRepoOverview,
-  VERSION,
   type ActiveRule,
   type AskHit,
   type ChangedFile,
@@ -53,6 +52,7 @@ import {
   resolveSkillsTemplateDir,
   uninstallClaude,
 } from './install.js';
+import { CLI_VERSION } from './version.js';
 
 const READMES: Record<string, string> = {
   plans: `# .neatcode/plans/
@@ -91,7 +91,7 @@ const program = new Command();
 program
   .name('neatcode')
   .description('OSS repo intelligence engine for AI coding tools')
-  .version(VERSION);
+  .version(CLI_VERSION);
 
 program
   .command('init')

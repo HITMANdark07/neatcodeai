@@ -1,6 +1,7 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import {
@@ -133,11 +134,44 @@ describe('installClaude', () => {
 });
 
 describe('resolveMcpBinaryPath', () => {
-  it('resolves to packages/mcp/dist/index.js next to the CLI', () => {
-    const cliUrl = 'file:///Users/shekhar/Desktop/neatcode/packages/cli/dist/index.js';
-    const mcp = resolveMcpBinaryPath(cliUrl);
-    expect(mcp).toBe(
-      '/Users/shekhar/Desktop/neatcode/packages/mcp/dist/index.js',
+  let root: string;
+
+  beforeEach(() => {
+    root = realpathSync(mkdtempSync(join(tmpdir(), 'neatcode-resolve-')));
+  });
+  afterEach(() => {
+    rmSync(root, { recursive: true, force: true });
+  });
+
+  function writePkg(dir: string, pkg: Record<string, unknown>): void {
+    mkdirSync(join(dir, 'dist'), { recursive: true });
+    writeFileSync(join(dir, 'package.json'), JSON.stringify(pkg));
+    writeFileSync(join(dir, 'dist', 'index.js'), '');
+  }
+  const MCP_PKG = { name: '@neatcodeai/mcp', bin: { 'neatcode-mcp': './dist/index.js' } };
+
+  it('resolves mcp nested under the CLI (fresh `npm i -g @neatcodeai/cli`)', () => {
+    const cliDir = join(root, 'node_modules', '@neatcodeai', 'cli');
+    const mcpDir = join(cliDir, 'node_modules', '@neatcodeai', 'mcp');
+    writePkg(cliDir, { name: '@neatcodeai/cli' });
+    writePkg(mcpDir, MCP_PKG);
+    const cliUrl = pathToFileURL(join(cliDir, 'dist', 'index.js')).href;
+    expect(resolveMcpBinaryPath(cliUrl)).toBe(join(mcpDir, 'dist', 'index.js'));
+  });
+
+  it('resolves mcp hoisted next to the CLI', () => {
+    const cliDir = join(root, 'node_modules', '@neatcodeai', 'cli');
+    const mcpDir = join(root, 'node_modules', '@neatcodeai', 'mcp');
+    writePkg(cliDir, { name: '@neatcodeai/cli' });
+    writePkg(mcpDir, MCP_PKG);
+    const cliUrl = pathToFileURL(join(cliDir, 'dist', 'index.js')).href;
+    expect(resolveMcpBinaryPath(cliUrl)).toBe(join(mcpDir, 'dist', 'index.js'));
+  });
+
+  it('resolves to packages/mcp/dist/index.js in the monorepo', () => {
+    const cliUrl = pathToFileURL(join(REPO_ROOT, 'packages', 'cli', 'dist', 'index.js')).href;
+    expect(resolveMcpBinaryPath(cliUrl)).toBe(
+      join(REPO_ROOT, 'packages', 'mcp', 'dist', 'index.js'),
     );
   });
 });

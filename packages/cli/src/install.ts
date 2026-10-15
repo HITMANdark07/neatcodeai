@@ -3,9 +3,11 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  realpathSync,
   rmSync,
   writeFileSync,
 } from 'node:fs';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
@@ -92,7 +94,7 @@ const BLOCK_END = '<!-- neatcode:end -->';
 
 const INSTRUCTION_BODY = `## neatcode usage (auto-generated)
 
-This repo uses [neatcode](https://github.com/) for codebase intelligence and convention enforcement. The MCP server is wired in via \`.mcp.json\`. Skills are installed under \`.claude/skills/\`.
+This repo uses [neatcode](https://github.com/HitmanDark07/neatcodeai) for codebase intelligence and convention enforcement. The MCP server is wired in via \`.mcp.json\`. Skills are installed under \`.claude/skills/\`.
 
 **Operating Procedures** — invoke skills (project-level, in \`.claude/skills/\`) at the right moments:
 
@@ -466,12 +468,26 @@ export function uninstallClaude(opts: UninstallOptions): UninstallResult {
 }
 
 /**
- * Resolve the absolute path to packages/mcp/dist/index.js relative to this
- * CLI binary's location. Works in the monorepo dev layout where CLI lives
- * at packages/cli/dist/index.js.
+ * Resolve the absolute path to the `neatcode-mcp` binary of the
+ * @neatcodeai/mcp package, using Node module resolution from this CLI's
+ * location. Works whether npm nests mcp under the CLI's node_modules (a fresh
+ * `npm i -g @neatcodeai/cli`), hoists it next to the CLI, or links it as a
+ * workspace package in the monorepo. If mcp can't be resolved, falls back to
+ * the monorepo sibling path so the caller can report it as missing.
  */
 export function resolveMcpBinaryPath(cliEntryUrl: string): string {
   const cliPath = fileURLToPath(cliEntryUrl);
-  const cliDistDir = dirname(cliPath);
-  return resolve(cliDistDir, '..', '..', 'mcp', 'dist', 'index.js');
+  try {
+    const pkgJsonPath = realpathSync(
+      createRequire(cliPath).resolve('@neatcodeai/mcp/package.json'),
+    );
+    const pkg = JSON.parse(readFileSync(pkgJsonPath, 'utf8')) as {
+      bin?: string | Record<string, string>;
+    };
+    const bin =
+      typeof pkg.bin === 'string' ? pkg.bin : pkg.bin?.['neatcode-mcp'];
+    return resolve(dirname(pkgJsonPath), bin ?? 'dist/index.js');
+  } catch {
+    return resolve(dirname(cliPath), '..', '..', 'mcp', 'dist', 'index.js');
+  }
 }
