@@ -28,7 +28,7 @@ neatcode init
 # 2. Wire it into Claude Code
 neatcode claude install
 
-# 3. Restart Claude Code. The agent now has 11 MCP tools.
+# 3. Restart Claude Code. The agent now has 12 MCP tools.
 ```
 
 > **Founder's target:** *installed in 10 minutes, useful in 1 hour.*

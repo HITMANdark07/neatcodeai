@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { Database } from '@neatcodeai/core';
 import type { ServerContext } from '../context.js';
 import { formatNode, type FormattedNode } from '../format/node.js';
 import { effectiveDecorators } from '../format/decorators.js';
@@ -23,8 +24,51 @@ const inputSchema = {
 
 const argsSchema = z.object(inputSchema);
 
+interface Suggestion {
+  qualified_name: string;
+  kind: string;
+  file: string;
+  line: number | null;
+}
+
 interface FindNodeResponse {
   matches: FormattedNode[];
+  /** Only when nothing matched exactly: the closest symbols, so the agent has a next step. */
+  suggestions?: Suggestion[];
+  hint?: string;
+}
+
+const SUGGESTION_CAP = 5;
+const NO_MATCH_HINT =
+  'No exact match. `suggestions` lists the closest symbols by name (retry find_node with one of their qualified_name values); for a conceptual search use query_graph.';
+
+/** The bare symbol name in a lookup: `src/a.ts::Cls.method` -> `method`, `Router` -> `Router`. */
+export function lookupTerm(nameOrQualified: string): string {
+  const afterFile = nameOrQualified.includes('::') ? nameOrQualified.slice(nameOrQualified.lastIndexOf('::') + 2) : nameOrQualified;
+  return afterFile.includes('.') ? afterFile.slice(afterFile.lastIndexOf('.') + 1) : afterFile;
+}
+
+/** Closest symbols by name: names starting with the term first, symbols before files, test files last, then shorter names. */
+export function suggest(db: Database, term: string): Suggestion[] {
+  const lower = term.toLowerCase();
+  const isTest = (path: string) => /\.(test|spec)\.[cm]?[jt]sx?$/.test(path);
+  return db
+    .searchNodesByName(term)
+    .filter((r) => r.name.toLowerCase().includes(lower))
+    .sort(
+      (a, b) =>
+        Number(!a.name.toLowerCase().startsWith(lower)) - Number(!b.name.toLowerCase().startsWith(lower)) ||
+        Number(a.kind === 'file') - Number(b.kind === 'file') ||
+        Number(isTest(a.file_path)) - Number(isTest(b.file_path)) ||
+        a.name.length - b.name.length ||
+        a.qualified_name.localeCompare(b.qualified_name),
+    )
+    .slice(0, SUGGESTION_CAP)
+    .map((r) => ({ qualified_name: r.qualified_name, kind: r.kind, file: r.file_path, line: r.line_start ?? null }));
+}
+
+function noMatch(db: Database, lookup: string): FindNodeResponse {
+  return { matches: [], suggestions: suggest(db, lookupTerm(lookup)), hint: NO_MATCH_HINT };
 }
 
 const DESCRIPTION =
@@ -49,9 +93,8 @@ export async function handleFindNode(
 
   if (args.qualified_name) {
     const row = db.getNodeByQualified(args.qualified_name);
-    const response: FindNodeResponse = {
-      matches: row ? [formatNode(row, effectiveDecorators(db, row))] : [],
-    };
+    if (!row) return jsonResult(noMatch(db, args.qualified_name));
+    const response: FindNodeResponse = { matches: [formatNode(row, effectiveDecorators(db, row))] };
     return jsonResult(response);
   }
 
@@ -62,6 +105,7 @@ export async function handleFindNode(
     .filter((r) => r.name.toLowerCase() === lower)
     .slice(0, NAME_MATCH_CAP);
 
+  if (rows.length === 0) return jsonResult(noMatch(db, name));
   const response: FindNodeResponse = {
     matches: rows.map((r) => formatNode(r, effectiveDecorators(db, r))),
   };

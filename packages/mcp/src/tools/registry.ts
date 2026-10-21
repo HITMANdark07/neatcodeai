@@ -13,6 +13,7 @@ import { acceptProposedRuleTool } from './accept-proposed-rule.js';
 import { deriveCandidatesTool } from './derive-candidates.js';
 import { acceptDerivedCandidatesTool } from './accept-derived-candidates.js';
 import { traceFlowTool } from './trace-flow.js';
+import { getSourceTool } from './get-source.js';
 
 export const ALL_TOOLS: ToolDefinition[] = [
   queryGraphTool,
@@ -26,6 +27,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
   deriveCandidatesTool,
   acceptDerivedCandidatesTool,
   traceFlowTool,
+  getSourceTool,
 ];
 
 /**

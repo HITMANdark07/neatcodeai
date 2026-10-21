@@ -117,6 +117,39 @@ describe('find_node handler', () => {
     db.close();
   });
 
+  it('suggests close symbols and a next step when nothing matches exactly', async () => {
+    const db = seedDb();
+    const ctx = buildCtx(db);
+
+    // Ranked: names starting with the term first, then shorter names.
+    const byName = parsePayload(await handleFindNode({ name: 'Billing' }, ctx));
+    expect(byName.matches).toEqual([]);
+    expect(byName.suggestions.map((s: { qualified_name: string }) => s.qualified_name)).toEqual([
+      'src/billing.ts::BillingService',
+      'src/orders.ts::BillingService',
+      'src/billing.ts::BillingController',
+    ]);
+    expect(byName.hint).toMatch(/query_graph/);
+
+    // A wrong qualified name still finds the symbol by its last segment.
+    const byQualified = parsePayload(await handleFindNode({ qualified_name: 'src/money.ts::refund' }, ctx));
+    expect(byQualified.suggestions.map((s: { qualified_name: string }) => s.qualified_name)).toEqual([
+      'src/billing.ts::BillingController.refund',
+      'src/billing.ts::BillingService.issueRefund',
+    ]);
+
+    const none = parsePayload(await handleFindNode({ name: 'zzz' }, ctx));
+    expect(none.suggestions).toEqual([]);
+    expect(none.hint).toMatch(/query_graph/);
+
+    // Successful lookups stay lean: no suggestions or hint.
+    const hit = parsePayload(await handleFindNode({ name: 'refund' }, ctx));
+    expect(hit.matches).toHaveLength(1);
+    expect(hit.suggestions).toBeUndefined();
+    expect(hit.hint).toBeUndefined();
+    db.close();
+  });
+
   it('returns name matches and filters out LIKE-style partial matches', async () => {
     const db = seedDb();
     const ctx = buildCtx(db);

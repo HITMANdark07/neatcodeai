@@ -49,13 +49,14 @@ Or use absolute paths:
 }
 ```
 
-## The 11 tools
+## The 12 tools
 
 | Tool | Purpose |
 | --- | --- |
 | `query_graph` | Keyword-scored search over the AST graph |
 | `find_node` | Exact lookup by name or `qualified_name` |
 | `trace_flow` | Multi-hop call-chain traversal |
+| `get_source` | Lines of one symbol or a range of an indexed file (max 150 lines) |
 | `validate_diff` | Pre-flight check on a planned diff |
 | `get_rules` | Active rules + candidates + rejected list |
 | `propose_rule_from_prompt` | Inspect a user utterance for rule-language |

@@ -117,7 +117,7 @@ describe('mcp server integration', () => {
     rmSync(tmp, { recursive: true, force: true });
   });
 
-  it('lists all eleven tools (v0.1.3: + derive_candidates + accept_derived_candidates)', async () => {
+  it('lists all twelve tools (v0.1.5: + get_source)', async () => {
     const res = await client.send('tools/list');
     const tools = (res.result as { tools: { name: string }[] }).tools;
     const names = tools.map((t) => t.name).sort();
@@ -129,6 +129,7 @@ describe('mcp server integration', () => {
       'find_node',
       'get_repo_overview',
       'get_rules',
+      'get_source',
       'propose_rule_from_prompt',
       'query_graph',
       'trace_flow',

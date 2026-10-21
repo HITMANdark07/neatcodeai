@@ -1,4 +1,4 @@
-export type NodeKind = 'file' | 'class' | 'function' | 'method' | 'nest_module';
+export type NodeKind = 'file' | 'class' | 'interface' | 'function' | 'method' | 'nest_module';
 
 export type EdgeKind =
   | 'imports'

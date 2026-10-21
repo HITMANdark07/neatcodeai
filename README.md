@@ -29,7 +29,7 @@
 
 ```text
    ┌──────────────────┐        MCP         ┌─────────────────────────────────┐
-   │  💻 your editor  │  ◀────stdio─────▶  │  ⚙️  neatcode-mcp  (11 tools)    │
+   │  💻 your editor  │  ◀────stdio─────▶  │  ⚙️  neatcode-mcp  (12 tools)    │
    │                  │                    │                                 |
    │  Claude Code     │                    │  🔍 query_graph     📍 find_node │
    │  Cursor          │                    │  🛤️  trace_flow      ✅ validate │
@@ -164,7 +164,7 @@ neatcode <command> [options]
 
 ## 🔗 MCP integration
 
-The agent gets 11 tools the moment Claude Code restarts after `neatcode claude install`:
+The agent gets 12 tools the moment Claude Code restarts after `neatcode claude install`:
 
 **Discovery + queries**
 
@@ -174,6 +174,7 @@ The agent gets 11 tools the moment Claude Code restarts after `neatcode claude i
 | `query_graph` | "What handles X?", "what calls Y?" — keyword-scored search with optional 1-hop expansion. |
 | `find_node` | Exact lookup by name or `qualified_name`. Returns merged class+method decorators. |
 | `trace_flow` | Multi-hop path traversal. "From `BookingsController.create` to the DB" returns the call chain. |
+| `get_source` | The code of one symbol (by `qualified_name`) or a line range of an indexed file, capped at 150 lines. Lets the agent confirm an answer without leaving the graph. |
 
 **Rules + validation**
 

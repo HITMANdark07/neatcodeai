@@ -591,6 +591,47 @@ export class TypeScriptAdapter implements LanguageAdapter {
       }
     }
 
+    // Interfaces are nodes so `implements` / `extends` edges land on something
+    // findable (`find_node Router`), not a dangling qualified name.
+    for (const iface of sourceFile.getInterfaces()) {
+      const ifaceName = iface.getName();
+      const ifaceQualified = `${relPath}::${ifaceName}`;
+      nodes.push({
+        kind: 'interface',
+        name: ifaceName,
+        qualified_name: ifaceQualified,
+        file_path: relPath,
+        line_start: iface.getStartLineNumber(),
+        line_end: iface.getEndLineNumber(),
+        extra: {},
+        confidence: 'EXTRACTED',
+      });
+      edges.push({
+        kind: 'contains',
+        source_qualified: relPath,
+        target_qualified: ifaceQualified,
+        file_path: relPath,
+        line: iface.getStartLineNumber(),
+        confidence: 'EXTRACTED',
+      });
+      for (const ext of iface.getExtends()) {
+        const extExpr = ext.getExpression();
+        let resolved: string | 'EXTERNAL' | null = null;
+        if (this.batchMode) {
+          resolved = resolveSymbolToQualifiedName(extExpr.getSymbol(), repoRoot);
+          if (resolved === 'EXTERNAL') resolved = null;
+        }
+        edges.push({
+          kind: 'extends',
+          source_qualified: ifaceQualified,
+          target_qualified: resolved ?? extExpr.getText(),
+          file_path: relPath,
+          line: ext.getStartLineNumber(),
+          confidence: resolved ? 'EXTRACTED' : 'INFERRED',
+        });
+      }
+    }
+
     for (const fn of sourceFile.getFunctions()) {
       const fnName = fn.getName();
       if (!fnName) continue;
