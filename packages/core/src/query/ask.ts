@@ -63,22 +63,28 @@ export function ask(db: Database, query: string, opts: AskOptions = {}): AskResu
     }
   }
 
-  const ranked = Array.from(scoreMap.values())
-    .map(({ node, matchedTerms }) => {
-      const termScore = matchedTerms.size;
-      const centralityBonus = Math.min(node.centrality_score, 100) * 0.01;
-      return {
-        node,
-        score: termScore + centralityBonus,
-        matchedTerms: Array.from(matchedTerms).sort(),
-        related: { nodes: [] as NodeRow[], edges: [] as EdgeRow[] },
-      };
-    })
-    .sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      return a.node.qualified_name.localeCompare(b.node.qualified_name);
-    })
-    .slice(0, limit);
+  // An exact qualified_name (`src/compose.ts::compose`) is unambiguous: return
+  // only that node, so its edges aren't buried under keyword hits on the same
+  // terms (test files, siblings with similar names).
+  const exact = db.getNodeByQualified(query.trim());
+  const ranked = exact
+    ? [{ node: exact, score: terms.length + 1, matchedTerms: [...new Set(terms)].sort(), related: { nodes: [] as NodeRow[], edges: [] as EdgeRow[] } }]
+    : Array.from(scoreMap.values())
+        .map(({ node, matchedTerms }) => {
+          const termScore = matchedTerms.size;
+          const centralityBonus = Math.min(node.centrality_score, 100) * 0.01;
+          return {
+            node,
+            score: termScore + centralityBonus,
+            matchedTerms: Array.from(matchedTerms).sort(),
+            related: { nodes: [] as NodeRow[], edges: [] as EdgeRow[] },
+          };
+        })
+        .sort((a, b) => {
+          if (b.score !== a.score) return b.score - a.score;
+          return a.node.qualified_name.localeCompare(b.node.qualified_name);
+        })
+        .slice(0, limit);
 
   if (expand) {
     for (const hit of ranked) {

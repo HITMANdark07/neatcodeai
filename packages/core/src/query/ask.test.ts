@@ -105,4 +105,15 @@ export class AuthModule {}`,
     expect(result.terms).toEqual([]);
     expect(result.hits).toEqual([]);
   });
+  it('returns just the node, with its edges, when the query is an exact qualified_name', () => {
+    // A keyword search for these terms also matches the auth module and file nodes;
+    // an exact qualified_name is unambiguous, so only that node comes back.
+    const result = ask(db, 'src/auth/auth.service.ts::AuthService');
+    expect(result.hits.map((h) => h.node.qualified_name)).toEqual(['src/auth/auth.service.ts::AuthService']);
+    const injected = result.hits[0]!.related.edges.find((e) => e.kind === 'injects');
+    expect(injected).toBeDefined();
+    // Surrounding whitespace is ignored; keyword queries still rank as before.
+    expect(ask(db, '  src/auth/auth.service.ts::AuthService ').hits).toHaveLength(1);
+    expect(ask(db, 'auth service').hits.length).toBeGreaterThan(1);
+  });
 });

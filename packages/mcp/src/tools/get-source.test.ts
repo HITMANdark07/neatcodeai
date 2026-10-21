@@ -35,6 +35,10 @@ describe('get_source handler', () => {
     db.syncFile('src/compose.ts', [
       { kind: 'function', name: 'compose', qualified_name: 'src/compose.ts::compose', file_path: 'src/compose.ts', line_start: 3, line_end: 7 },
     ], []);
+    db.syncFile('src/long.ts', [
+      { kind: 'function', name: 'head', qualified_name: 'src/long.ts::head', file_path: 'src/long.ts', line_start: 10, line_end: 12 },
+      { kind: 'function', name: 'tail', qualified_name: 'src/long.ts::tail', file_path: 'src/long.ts', line_start: 390, line_end: 395 },
+    ], []);
     for (const f of ['src/compose.ts', 'src/long.ts', 'src/link.ts']) db.recordFile(f, 'h', 'ok');
     ctx = { cwd: repoRoot, log: { info: () => {}, warn: () => {}, error: () => {} }, repo: { repoRoot, db }, repoError: null };
   });
@@ -68,6 +72,8 @@ describe('get_source handler', () => {
     const { json } = await run({ file: 'src/long.ts' });
     expect(json).toMatchObject({ start_line: 1, end_line: MAX_LINES, total_lines: 400, truncated: true });
     expect(json.hint).toMatch(new RegExp(`start_line: ${MAX_LINES + 1}`));
+    // Points at the symbols in the part that was cut, so the agent can read one instead of paging.
+    expect(json.symbols_after).toEqual([{ qualified_name: 'src/long.ts::tail', kind: 'function', line: 390 }]);
   });
 
   it('suggests close symbols for an unknown qualified_name', async () => {

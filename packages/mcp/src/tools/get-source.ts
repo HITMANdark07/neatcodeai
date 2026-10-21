@@ -7,6 +7,7 @@ import { errorResult, jsonResult, type ToolDefinition } from './types.js';
 
 /** Most lines one call returns; longer symbols or ranges are cut and the response says how to continue. */
 export const MAX_LINES = 150;
+const SYMBOLS_AFTER_CAP = 20;
 
 const inputSchema = {
   qualified_name: z
@@ -78,13 +79,28 @@ export async function handleGetSource(raw: Record<string, unknown>, ctx: ServerC
   const truncated = last - start + 1 > MAX_LINES;
   if (truncated) last = start + MAX_LINES - 1;
 
+  // When cut, list the symbols defined after the cut so the agent can read the one it needs instead of paging.
+  const symbolsAfter = truncated
+    ? db
+        .queryNodes({ file_path: normalized })
+        .filter((n) => n.kind !== 'file' && (n.line_start ?? 0) > last && (end === undefined || (n.line_start ?? 0) <= end))
+        .sort((a, b) => (a.line_start ?? 0) - (b.line_start ?? 0))
+        .slice(0, SYMBOLS_AFTER_CAP)
+        .map((n) => ({ qualified_name: n.qualified_name, kind: n.kind, line: n.line_start }))
+    : [];
+
   return jsonResult({
     file: normalized,
     start_line: start,
     end_line: last,
     total_lines: total,
     truncated,
-    ...(truncated ? { hint: `Cut at ${MAX_LINES} lines. Call get_source again with file: "${normalized}", start_line: ${last + 1} for more.` } : {}),
+    ...(truncated
+      ? {
+          hint: `Cut at ${MAX_LINES} lines. To read one symbol, call get_source with a qualified_name from symbols_after; for the next lines, file: "${normalized}", start_line: ${last + 1}.`,
+          symbols_after: symbolsAfter,
+        }
+      : {}),
     code: lines
       .slice(start - 1, last)
       .map((l, i) => `${start + i}: ${l}`)
