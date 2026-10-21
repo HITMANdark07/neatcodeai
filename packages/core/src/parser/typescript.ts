@@ -644,84 +644,34 @@ export class TypeScriptAdapter implements LanguageAdapter {
       }
     }
 
-    // Arrow-function components: `export const App = () => <Foo />` —
-    // these don't appear in getFunctions() but ARE the dominant React shape.
-    // Index them as function nodes and walk JSX in the body.
+    // Top-level functions written as `const name = (...) => ...` or
+    // `const name = function (...) {...}` don't appear in getFunctions(). They
+    // are plain functions (Hono's `compose`, utility modules), React
+    // components (`export const App = () => <Foo />`) and decorator factories
+    // (`export const Foo = (...) => applyDecorators(...)`). Index each as a
+    // function node, flag the component / factory shapes, and walk the body
+    // for calls (and JSX). Only module-level declarations: arrow functions
+    // nested inside other functions stay part of their enclosing function.
     for (const varDecl of sourceFile.getVariableDeclarations()) {
       const varName = varDecl.getName();
       if (!varName) continue;
       const init = varDecl.getInitializer();
       if (!init) continue;
       if (!Node.isArrowFunction(init) && !Node.isFunctionExpression(init)) continue;
-      // Skip if we already emitted this name as a decorator factory above
-      // (the next loop also walks variable declarations).
-      const fnQualified = `${relPath}::${varName}`;
-      if (nodes.some((n) => n.qualified_name === fnQualified)) continue;
-      // Heuristic: arrow components return JSX. We index every typed arrow
-      // function variable, but only emit the function NODE if either (a)
-      // the body contains JSX, or (b) we'd lose connectivity by skipping.
-      const hasJsx = arrowBodyHasJsx(init);
-      if (!hasJsx) continue;
-      nodes.push({
-        kind: 'function',
-        name: varName,
-        qualified_name: fnQualified,
-        file_path: relPath,
-        line_start: varDecl.getStartLineNumber(),
-        line_end: varDecl.getEndLineNumber(),
-        extra: {
-          params: init.getParameters().map((p) => p.getText()),
-          is_jsx_component: true,
-        },
-        confidence: 'EXTRACTED',
-      });
-      edges.push({
-        kind: 'contains',
-        source_qualified: relPath,
-        target_qualified: fnQualified,
-        file_path: relPath,
-        line: varDecl.getStartLineNumber(),
-        confidence: 'EXTRACTED',
-      });
-      if (this.batchMode) {
-        for (const callEdge of extractCallEdges(
-          init,
-          fnQualified,
-          relPath,
-          repoRoot,
-        )) {
-          edges.push(callEdge);
-        }
-        for (const jsxEdge of extractJsxEdges(
-          init,
-          fnQualified,
-          relPath,
-          repoRoot,
-        )) {
-          edges.push(jsxEdge);
-        }
-      }
-    }
-
-    // Decorator factories declared as `export const Foo = (...) => applyDecorators(...)`
-    // — these don't show up via getFunctions(). Walk variable declarations.
-    for (const varDecl of sourceFile.getVariableDeclarations()) {
-      const varName = varDecl.getName();
-      if (!varName) continue;
-      const init = varDecl.getInitializer();
-      if (!init) continue;
-      if (!Node.isArrowFunction(init) && !Node.isFunctionExpression(init)) continue;
-      const composition = detectFactoryCompositions(init);
-      if (!composition) continue;
       const fnQualified = `${relPath}::${varName}`;
       // Don't double-emit if a function declaration already exists with the same name.
       if (nodes.some((n) => n.qualified_name === fnQualified)) continue;
-      const factoryExtra: Record<string, unknown> = {
+      const hasJsx = arrowBodyHasJsx(init);
+      const composition = detectFactoryCompositions(init);
+      const extra: Record<string, unknown> = {
         params: init.getParameters().map((p) => p.getText()),
-        is_decorator_factory: true,
-        composes: composition.entries,
       };
-      if (composition.partial) factoryExtra.composes_partial = true;
+      if (hasJsx) extra.is_jsx_component = true;
+      if (composition) {
+        extra.is_decorator_factory = true;
+        extra.composes = composition.entries;
+        if (composition.partial) extra.composes_partial = true;
+      }
       nodes.push({
         kind: 'function',
         name: varName,
@@ -729,7 +679,7 @@ export class TypeScriptAdapter implements LanguageAdapter {
         file_path: relPath,
         line_start: varDecl.getStartLineNumber(),
         line_end: varDecl.getEndLineNumber(),
-        extra: factoryExtra,
+        extra,
         confidence: 'EXTRACTED',
       });
       edges.push({
@@ -740,10 +690,8 @@ export class TypeScriptAdapter implements LanguageAdapter {
         line: varDecl.getStartLineNumber(),
         confidence: 'EXTRACTED',
       });
-      // Walk the factory's body for nested calls (e.g. `RequireOrg`'s body
-      // calls `ApiOrgHeader()`). Without this, factories that compose
-      // other factories show up as dead — no incoming edges to the inner
-      // factory from the outer one's body.
+      // Walk the body for calls (e.g. a factory that composes other factories,
+      // or `every` calling `compose`); without this the callees look dead.
       if (this.batchMode) {
         for (const callEdge of extractCallEdges(
           init,
@@ -752,6 +700,16 @@ export class TypeScriptAdapter implements LanguageAdapter {
           repoRoot,
         )) {
           edges.push(callEdge);
+        }
+        if (hasJsx) {
+          for (const jsxEdge of extractJsxEdges(
+            init,
+            fnQualified,
+            relPath,
+            repoRoot,
+          )) {
+            edges.push(jsxEdge);
+          }
         }
       }
     }

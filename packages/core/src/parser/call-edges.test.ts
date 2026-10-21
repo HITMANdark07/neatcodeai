@@ -156,6 +156,57 @@ export function make() { return new User('alice'); }`,
     expect(e).toBeDefined();
     expect(e!.confidence).toBe('INFERRED');
   });
+
+  // `export const compose = (...) => {...}` is a common way to write plain
+  // functions (Hono, many utility libraries). Before 0.1.5 only JSX components
+  // and decorator factories written this way got a node, so these functions
+  // were invisible to find_node and had no incoming or outgoing calls.
+  it('indexes a plain top-level arrow function as a function node', async () => {
+    await seed({
+      'src/compose.ts': `export const compose = (fns: Array<() => void>) => { for (const f of fns) f(); };
+export const id = function (x: number) { return x; };
+const internal = (x: number) => x * 2;
+export const notAFunction = 42;`,
+    });
+    await indexRepo({ repoRoot: tmpDir, db, adapter });
+    const fns = db.queryNodes({ kind: 'function' }).filter((n) => n.file_path === 'src/compose.ts');
+    expect(fns.map((n) => n.qualified_name).sort()).toEqual([
+      'src/compose.ts::compose',
+      'src/compose.ts::id',
+      'src/compose.ts::internal',
+    ]);
+    const extra = JSON.parse(fns.find((n) => n.name === 'compose')!.extra) as Record<string, unknown>;
+    expect(extra.params).toEqual(['fns: Array<() => void>']);
+    expect(extra.is_jsx_component).toBeUndefined();
+  });
+
+  it('resolves calls to and from top-level arrow functions across files', async () => {
+    await seed({
+      'src/compose.ts': `export const compose = (n: number) => n + 1;`,
+      'src/combine.ts': `import { compose } from './compose';
+export const every = (n: number) => compose(n);`,
+      'src/app.ts': `import { compose } from './compose';
+export function dispatch() { return compose(1); }`,
+    });
+    await indexRepo({ repoRoot: tmpDir, db, adapter });
+    const toCompose = callEdges()
+      .filter((e) => e.target_qualified === 'src/compose.ts::compose')
+      .map((e) => [e.source_qualified, e.confidence]);
+    expect(toCompose.sort()).toEqual([
+      ['src/app.ts::dispatch', 'EXTRACTED'],
+      ['src/combine.ts::every', 'EXTRACTED'],
+    ]);
+  });
+
+  it('does not index arrow functions nested inside other functions', async () => {
+    await seed({
+      'src/outer.ts': `export function outer() { const inner = () => 1; return inner(); }`,
+    });
+    await indexRepo({ repoRoot: tmpDir, db, adapter });
+    const names = db.queryNodes({ kind: 'function' }).map((n) => n.name);
+    expect(names).toContain('outer');
+    expect(names).not.toContain('inner');
+  });
 });
 
 describe('call edges (isolated mode — validate_diff path)', () => {

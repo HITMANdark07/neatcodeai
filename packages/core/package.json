@@ -1,6 +1,6 @@
 {
   "name": "@neatcodeai/core",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Core engine: parser, graph, validation, skills",
   "license": "MIT",
   "author": "Shekhar Kumar <shekharkumar235838@gmail.com>",
